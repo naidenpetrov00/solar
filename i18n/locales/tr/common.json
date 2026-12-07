@@ -239,8 +239,8 @@
       }
     },
     "maintenance": {
-      "title": "Bakım",
-      "description": "Güneş enerjisi tesislerinin temizliği, teknik bakımı ve onarımı hakkında temel bilgiler."
+      "title": "Güneş enerjisi sistemi bakımı",
+      "description": "Konutlar, ticari mülkler ve güneş enerjisi santralleri için panel temizliği, arazi bakımı ve teknik bakım."
     },
     "shop": {
       "title": "Katalog",

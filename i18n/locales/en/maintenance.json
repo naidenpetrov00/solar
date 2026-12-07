@@ -57,6 +57,68 @@
           "INCOMPLETE_FIXED_SET": "The fixed service set has not been initialized completely."
         }
       }
+    },
+    "public": {
+      "hero": {
+        "title": "Solar system maintenance",
+        "description": "Maintenance for homes, business properties and solar parks. Contact us to discuss your system needs.",
+        "cta": "Enquire about maintenance"
+      },
+      "services": {
+        "title": "Maintenance services",
+        "introduction": "Explore the services and choose the one that suits your site’s needs.",
+        "items": {
+          "panel-cleaning": {
+            "title": "Panel cleaning",
+            "description": "Photovoltaic panel cleaning based on the condition and needs of the site.",
+            "imageAlt": "A specialist cleans rows of photovoltaic panels",
+            "cta": "Enquire about panel cleaning"
+          },
+          "grounds-care": {
+            "title": "Mowing and grounds care",
+            "description": "Vegetation and access care around solar arrays, arranged for the needs of a specific site.",
+            "imageAlt": "A specialist mows grass between rows of photovoltaic panels",
+            "cta": "Enquire about grounds care"
+          },
+          "technical-maintenance": {
+            "title": "Technical assessment and maintenance",
+            "description": "A condition assessment followed by technical work based on the needs identified for the system.",
+            "imageAlt": "A technician reviews readings beside closed solar-system equipment",
+            "assessmentTitle": "Free initial technical assessment",
+            "assessmentDescription": "The initial assessment is free. If needed, a site visit is arranged separately.",
+            "cta": "Enquire about technical maintenance"
+          }
+        },
+        "empty": {
+          "title": "No services are currently published",
+          "description": "Contact us to discuss the condition of your site and the possible next steps.",
+          "cta": "Contact us"
+        }
+      },
+      "pricing": {
+        "label": "Availability and indicative price",
+        "oneTime": "One-time service",
+        "periodic": "Periodic care",
+        "from": "from {{amount}}",
+        "fromPerPanel": "from {{amount}} per panel",
+        "afterInspection": "Price after inspection"
+      },
+      "process": {
+        "title": "How maintenance works",
+        "description": "The scope, price and working schedule are agreed before execution.",
+        "steps": {
+          "enquiry": "Send an enquiry",
+          "assessment": "Complete an initial assessment",
+          "proposal": "Prepare a proposal",
+          "execution": "Carry out the agreed work",
+          "care": "Arrange continuing care"
+        }
+      },
+      "closing": {
+        "title": "Start with the condition of your system",
+        "description": "Tell us about the site and the need. We will continue with an initial assessment and concrete next steps.",
+        "cta": "Send an enquiry"
+      }
     }
   }
 }

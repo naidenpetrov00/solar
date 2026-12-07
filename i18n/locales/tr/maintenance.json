@@ -57,6 +57,68 @@
           "INCOMPLETE_FIXED_SET": "Sabit hizmet kümesi tam olarak başlatılmamış."
         }
       }
+    },
+    "public": {
+      "hero": {
+        "title": "Güneş enerjisi sistemleri bakımı",
+        "description": "Konutlar, ticari mülkler ve güneş enerjisi santralleri için bakım. Sisteminizin ihtiyaçlarını görüşmek için bize ulaşın.",
+        "cta": "Bakım talebi gönderin"
+      },
+      "services": {
+        "title": "Bakım hizmetleri",
+        "introduction": "Hizmetleri inceleyin ve tesisinizin ihtiyaçlarına uygun olanı seçin.",
+        "items": {
+          "panel-cleaning": {
+            "title": "Panel temizliği",
+            "description": "Tesisin durumuna ve ihtiyaçlarına göre fotovoltaik panel temizliği.",
+            "imageAlt": "Bir uzman fotovoltaik panel sıralarını temizliyor",
+            "cta": "Panel temizliği talebi gönderin"
+          },
+          "grounds-care": {
+            "title": "Biçme ve arazi bakımı",
+            "description": "Güneş paneli dizilerinin çevresindeki bitki örtüsünün ve erişim alanlarının tesise göre bakımı.",
+            "imageAlt": "Bir uzman fotovoltaik panel sıraları arasındaki çimi biçiyor",
+            "cta": "Arazi bakımı talebi gönderin"
+          },
+          "technical-maintenance": {
+            "title": "Teknik değerlendirme ve bakım",
+            "description": "Sistemde belirlenen ihtiyaçlara göre durum değerlendirmesi ve ardından teknik çalışma.",
+            "imageAlt": "Bir teknisyen kapalı güneş enerjisi ekipmanının yanında ölçümleri inceliyor",
+            "assessmentTitle": "Ücretsiz ilk teknik değerlendirme",
+            "assessmentDescription": "İlk değerlendirme ücretsizdir. Gerekirse yerinde ziyaret ayrıca planlanır.",
+            "cta": "Teknik bakım talebi gönderin"
+          }
+        },
+        "empty": {
+          "title": "Şu anda yayımlanmış bir hizmet yok",
+          "description": "Tesisinizin durumunu ve olası sonraki adımları görüşmek için bizimle iletişime geçin.",
+          "cta": "Bizimle iletişime geçin"
+        }
+      },
+      "pricing": {
+        "label": "Hizmet durumu ve tahmini fiyat",
+        "oneTime": "Tek seferlik hizmet",
+        "periodic": "Periyodik bakım",
+        "from": "{{amount}} tutarından başlayan",
+        "fromPerPanel": "panel başına {{amount}} tutarından başlayan",
+        "afterInspection": "İnceleme sonrası fiyat"
+      },
+      "process": {
+        "title": "Bakım süreci nasıl işler",
+        "description": "İşin kapsamı, fiyatı ve çalışma programı uygulamadan önce kararlaştırılır.",
+        "steps": {
+          "enquiry": "Talebinizi gönderin",
+          "assessment": "İlk değerlendirmeyi yapalım",
+          "proposal": "Teklifi hazırlayalım",
+          "execution": "Kararlaştırılan işi uygulayalım",
+          "care": "Devam eden bakımı planlayalım"
+        }
+      },
+      "closing": {
+        "title": "Sisteminizin mevcut durumuyla başlayalım",
+        "description": "Tesisi ve ihtiyacı anlatın. İlk değerlendirme ve somut sonraki adımlarla devam edelim.",
+        "cta": "Talep gönderin"
+      }
     }
   }
 }
