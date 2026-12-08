@@ -299,6 +299,7 @@ export function ProductMediaSection(props: ProductMediaSectionProps) {
           }
           continue;
         }
+        if (!("images" in result.data)) throw new Error("INVALID_UPLOAD_TARGET");
         syncProductSection(result.data, kind, "finalized");
         revision = result.data.assetsUpdatedAt;
         pendingUploads.current.delete(item.queueId);
@@ -349,6 +350,7 @@ export function ProductMediaSection(props: ProductMediaSectionProps) {
         if (result.code === "STALE") setReconciliationRequired(true);
         return;
       }
+      if (!("images" in result.data)) throw new Error("INVALID_UPLOAD_TARGET");
       syncProductSection(result.data, pending.kind, "finalized");
       pendingUploads.current.delete(queueId);
       releaseQueuePreview(queueId);

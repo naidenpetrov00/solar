@@ -1,0 +1,64 @@
+{
+  "title": "Запитвания",
+  "unassigned": "Непоето",
+  "fields": {
+    "date": "Дата",
+    "name": "Име",
+    "topic": "Тема",
+    "status": "Статус",
+    "assignee": "Отговорник",
+    "audience": "За кого е проектът",
+    "project": "Тип бизнес проект",
+    "maintenanceService": "Услуга за поддръжка",
+    "orderNumber": "Номер на поръчката",
+    "phone": "Телефон",
+    "email": "Имейл"
+  },
+  "topics": {
+    "installation": "Монтаж",
+    "autonomous-power": "Автономно електрозахранване",
+    "maintenance": "Поддръжка",
+    "equipment": "Оборудване и покупки",
+    "order-question": "Въпрос за поръчка",
+    "other": "Друго"
+  },
+  "statuses": { "new": "Ново", "in-progress": "В обработка", "closed": "Приключено" },
+  "audiences": { "home": "За дома", "business": "За бизнеса" },
+  "projects": { "business-property": "Бизнес имот", "investor-park": "Инвеститорски соларен парк" },
+  "maintenanceServices": {
+    "panel-cleaning": "Почистване на панели",
+    "grounds-care": "Поддръжка на терени",
+    "technical-maintenance": "Техническа поддръжка"
+  },
+  "list": {
+    "label": "Списък със запитвания",
+    "empty": "Все още няма запитвания.",
+    "emptyPage": "На тази страница няма запитвания.",
+    "pagination": "Страници със запитвания",
+    "previous": "Предишна",
+    "next": "Следваща",
+    "page": "Страница {{page}}"
+  },
+  "detail": {
+    "title": "Детайли за запитването",
+    "back": "Към запитванията",
+    "message": "Съобщение",
+    "attachments": "Прикачени файлове",
+    "download": "Изтегли {{filename}}"
+  },
+  "actions": {
+    "claim": "Поеми",
+    "close": "Приключи",
+    "transfer": "Прехвърли",
+    "pending": "Запазване…",
+    "selectAssignee": "Избери отговорник"
+  },
+  "results": {
+    "saved": "Промяната е запазена.",
+    "stale": "Запитването вече е променено. Прегледай актуалното състояние.",
+    "forbidden": "Нямаш право да управляваш запитвания.",
+    "invalidAssignee": "Избраният отговорник вече не може да обработва запитвания. Избери друг.",
+    "invalid": "Избери валидно действие и опитай отново."
+  },
+  "notification": { "subject": "Ново запитване в Solar", "open": "Отвори запитването в админ панела" }
+}

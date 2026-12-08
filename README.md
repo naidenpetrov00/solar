@@ -313,6 +313,22 @@ The browser receives a signed POST for one temporary key, valid for up to 10 min
 
 The editor loads a stored WebP thumbnail from the same-origin `/api/dashboard/projects/<projectId>/photos/<photoId>` route. Each request requires a valid session, the current `projects:view` permission, and a ready photo attached to that project. The route serves the thumbnail with `Cache-Control: private, no-store`. The original and thumbnail stay private at every project status, and 4A exposes no public photo route.
 
+### Private inquiry attachments and intake
+
+Inquiry files reuse the S3 bucket and application credential. Grant `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` for `catalog/pending/inquiries/*` and `inquiries/private/*`. Keep anonymous reads scoped to `catalog/assets/*` and the existing two-day lifecycle scoped to `catalog/pending/*`. Back up `inquiries/private/*` with the database. The admin download route streams the committed object with `Cache-Control: private, no-store` after checking the current session, permission, and attachment ownership.
+
+The public Contact page calls the server-only 5A intake through guarded JSON routes. It keeps one random `submissionKey` per attempt, even without files. Repeating a reservation with the same key and ordered descriptors renews the signed POSTs for up to 10 minutes within the 24-hour reservation. The browser uploads only the outstanding files and keeps the successful ones. Changing the list after reservation or receiving a definitive expiry creates a new key and requires re-uploading the current list. An uncertain submission is retried first with the original key, fields and ordered attachment IDs, and a fresh Turnstile token. A confirmed duplicate returns the original inquiry ID, including after its files leave the pending prefix.
+
+### Public Contact configuration
+
+Administrators manage public contact details in the dashboard. The contact blocks are independent of whether the form accepts submissions and of the internal inquiry email recipients.
+
+For submissions, configure a managed Turnstile widget for the deployment hostname and set `CONTACT_TURNSTILE_SITE_KEY`, `CONTACT_TURNSTILE_SECRET_KEY`, and a separate high-entropy `CONTACT_RATE_LIMIT_SECRET` of at least 32 bytes. `PUBLIC_SITE_URL` is the default accepted origin. Add exact preview or development origins to `CONTACT_ALLOWED_ORIGINS` and authorize their hostnames in the widget. With a Content Security Policy, allow `challenges.cloudflare.com` in `script-src` and `frame-src`. The Turnstile secret, rate-limit key, signed upload fields and inquiry details stay out of request logs.
+
+Vercel uses `x-vercel-forwarded-for` for the rate-limit address. In self-hosted production, configure `CONTACT_CLIENT_IP_HEADER` and allow only the trusted reverse proxy to reach Next.js. The proxy must overwrite this header with the client address. Loopback development can run without a proxy. Allow the exact Contact origin to perform signed browser `POST` requests in the S3 bucket CORS policy. Both object prefixes stay private.
+
+Set `CONTACT_FORM_ENABLED=true` only after applying the limiter migration, configuring the inquiry dispatcher, and verifying in the target runtime that the packaged PDF child process is killed at the deadline even during page parsing. The protected dispatcher also removes expired limit counters while contact submissions are enabled.
+
 ## Database backup expectation
 
 The named Docker volume provides persistence, not a backup. Create and verify a backup before destructive resets, PostgreSQL upgrades, or risky migrations. The following PowerShell commands create a custom-format backup without exposing the password on the command line:
@@ -362,6 +378,20 @@ curl --fail --silent --show-error --request POST \
 The endpoint returns `204` after a safely handled batch, including when there is no work, `401` for invalid credentials, and a bodyless `500` for a batch-level infrastructure failure. Cron monitoring should alert on non-2xx responses. Keep the secret in the scheduler's secret store rather than the crontab command itself.
 
 `after()` may accelerate delivery after an order mutation, but the one-minute scheduler is the recovery mechanism and source of operational reliability. Self-hosted Next.js processes must use graceful shutdown so in-flight requests receive time to finish; draining does not replace the scheduler or the outbox lease recovery.
+
+## Inquiry notification and cleanup dispatcher
+
+Configure `INQUIRY_NOTIFICATION_RECIPIENT_1` and `INQUIRY_NOTIFICATION_RECIPIENT_2` with two distinct addresses for operators with panel access. The dispatcher uses the existing SMTP and `PUBLIC_SITE_URL` configuration. When recipient configuration is missing or invalid, notification jobs stay pending. SMTP delivery is at-least-once because a process may stop after SMTP acceptance and before recording delivery. Each successfully recorded inquiry creates one job per recipient slot.
+
+Set a separate high-entropy `INQUIRY_DISPATCH_SECRET` of at least 32 bytes. Configure the production scheduler to call this endpoint once per minute over HTTPS to process due mail and expired upload reservations:
+
+```sh
+curl --fail --silent --show-error --request POST \
+  --header "Authorization: Bearer $INQUIRY_DISPATCH_SECRET" \
+  "https://your-production-origin.example/api/internal/inquiries/dispatch"
+```
+
+Monitor non-2xx responses and the `inquiry_notification_recipients_unconfigured`, `inquiry_notification_failed`, and `inquiry_upload_cleanup_retry` log events. Expired reservations stay eligible for cleanup until object deletion succeeds.
 
 ## Browser push dispatcher
 

@@ -148,6 +148,27 @@
       "when": 1796654288714,
       "tag": "0020_add-managed-projects",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796737652629,
+      "tag": "0021_add-contact-inquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796740816363,
+      "tag": "0022_add-contact-form-rate-limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796742865309,
+      "tag": "0023_add-public-contacts",
+      "breakpoints": true
     }
   ]
 }

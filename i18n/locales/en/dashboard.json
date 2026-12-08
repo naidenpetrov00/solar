@@ -9,6 +9,8 @@
       "promotions": "Promotions",
         "maintenance": "Maintenance services",
         "projects": "Projects",
+        "inquiries": "Inquiries",
+        "contacts": "Contacts",
         "users": "Users",
         "orders": "Orders"
       },

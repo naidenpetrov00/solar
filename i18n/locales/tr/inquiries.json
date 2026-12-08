@@ -1,0 +1,64 @@
+{
+  "title": "Talepler",
+  "unassigned": "Atanmamış",
+  "fields": {
+    "date": "Tarih",
+    "name": "Ad",
+    "topic": "Konu",
+    "status": "Durum",
+    "assignee": "Sorumlu",
+    "audience": "Proje kimin için",
+    "project": "Ticari proje türü",
+    "maintenanceService": "Bakım hizmeti",
+    "orderNumber": "Sipariş numarası",
+    "phone": "Telefon",
+    "email": "E-posta"
+  },
+  "topics": {
+    "installation": "Kurulum",
+    "autonomous-power": "Şebekeden bağımsız elektrik",
+    "maintenance": "Bakım",
+    "equipment": "Ekipman ve satın alma",
+    "order-question": "Siparişle ilgili soru",
+    "other": "Diğer"
+  },
+  "statuses": { "new": "Yeni", "in-progress": "İşlemde", "closed": "Kapatıldı" },
+  "audiences": { "home": "Evler için", "business": "İşletmeler için" },
+  "projects": { "business-property": "Ticari mülk", "investor-park": "Yatırım amaçlı güneş enerjisi santrali" },
+  "maintenanceServices": {
+    "panel-cleaning": "Panel temizliği",
+    "grounds-care": "Saha bakımı",
+    "technical-maintenance": "Teknik bakım"
+  },
+  "list": {
+    "label": "Talep listesi",
+    "empty": "Henüz talep yok.",
+    "emptyPage": "Bu sayfada talep yok.",
+    "pagination": "Talep sayfaları",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "page": "Sayfa {{page}}"
+  },
+  "detail": {
+    "title": "Talep ayrıntıları",
+    "back": "Taleplere dön",
+    "message": "Mesaj",
+    "attachments": "Ekler",
+    "download": "{{filename}} dosyasını indir"
+  },
+  "actions": {
+    "claim": "Talebi üstlen",
+    "close": "Talebi kapat",
+    "transfer": "Devret",
+    "pending": "Kaydediliyor…",
+    "selectAssignee": "Sorumlu seçin"
+  },
+  "results": {
+    "saved": "Değişiklik kaydedildi.",
+    "stale": "Bu talep değişti. Güncel durumu kontrol edin.",
+    "forbidden": "Talepleri yönetme yetkiniz yok.",
+    "invalidAssignee": "Seçilen kişi artık talepleri yönetemiyor. Başka bir sorumlu seçin.",
+    "invalid": "Geçerli bir işlem seçip tekrar deneyin."
+  },
+  "notification": { "subject": "Solar’da yeni talep", "open": "Talebi yönetim panelinde aç" }
+}

@@ -71,9 +71,9 @@ export function normalizeSpecifications(
   });
 }
 
-export type PersistedNormalizedCatalogSpecification = ReturnType<
+export type PersistedNormalizedCatalogSpecification = Omit<ReturnType<
   typeof normalizeSpecifications
->[number] & {
+>[number], "options"> & {
   id?: string;
   options: Array<
     ReturnType<typeof normalizeSpecifications>[number]["options"][number] & {

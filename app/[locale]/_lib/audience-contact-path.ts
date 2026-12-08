@@ -1,13 +1,5 @@
-import { localizedPath } from "./routes";
-
-export type AudienceContactIntent =
-  | { audience: "home"; service: "installation" | "autonomous-home" }
-  | { audience: "business"; service: "installation" }
-  | {
-      audience: "business";
-      service: "installation";
-      project: "business-property" | "investor-park";
-    };
+import type { AudienceContactIntent } from "@/lib/inquiries/contact-intent";
+import { contactFormPath } from "./contact-form-path";
 
 export function audienceContactPath(
   locale: string,
@@ -18,9 +10,9 @@ export function audienceContactPath(
     service: intent.service,
   });
 
-  if ("project" in intent) {
+  if ("project" in intent && intent.project) {
     query.set("project", intent.project);
   }
 
-  return `${localizedPath(locale, "contact")}?${query.toString()}`;
+  return contactFormPath(locale, query);
 }

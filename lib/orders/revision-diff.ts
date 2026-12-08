@@ -19,7 +19,7 @@ function itemSummary(item: Current["items"][number]) {
 }
 
 function currentAdjustmentSummary(current: Current) {
-  const lineByItemId = new Map(
+  const lineByItemId = new Map<string, string>(
     current.items.map((item) => [item.id, item.lineKey]),
   );
   return current.adjustments
@@ -38,7 +38,7 @@ function currentAdjustmentSummary(current: Current) {
 }
 
 function nextAdjustmentSummary(calculation: Calculation) {
-  const lineByItemId = new Map(
+  const lineByItemId = new Map<string, string>(
     calculation.lines.map((item) => [item.id, item.lineKey]),
   );
   return calculation.adjustments

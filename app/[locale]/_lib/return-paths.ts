@@ -1,11 +1,13 @@
 import {
   authRouteSlugs,
   dashboardCatalogRouteSlug,
+  dashboardContactsRouteSlug,
   dashboardPromotionsRouteSlug,
   dashboardRouteSlug,
   dashboardUsersRouteSlug,
   customerOrdersRouteSlug,
   isCustomerOrderRouteSlug,
+  isDashboardInquiryRouteSlug,
   isDashboardOrderRouteSlug,
   isDashboardProjectRouteSlug,
   localizedPath,
@@ -143,10 +145,12 @@ export function safeAuthReturnPath(
   const slug = pathWithoutLocale.replace(/^\/+|\/+$/gu, "");
 
   return slug === dashboardRouteSlug ||
+    slug === dashboardContactsRouteSlug ||
     slug === dashboardCatalogRouteSlug ||
     slug === dashboardPromotionsRouteSlug ||
     slug === dashboardUsersRouteSlug
     || isDashboardOrderRouteSlug(slug)
+    || isDashboardInquiryRouteSlug(slug)
     || isDashboardProjectRouteSlug(slug)
     || slug === customerOrdersRouteSlug
     || isCustomerOrderRouteSlug(slug)

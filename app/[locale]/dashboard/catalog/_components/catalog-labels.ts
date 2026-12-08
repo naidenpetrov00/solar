@@ -135,6 +135,7 @@ export type CatalogLabels = {
   };
   cover: {
     title: string;
+    cleanupPending: string;
     empty: string;
     select: string;
     upload: string;

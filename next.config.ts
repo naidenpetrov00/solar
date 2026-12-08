@@ -20,6 +20,14 @@ const authOrigins = getAuthOriginConfig({
 });
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/contact/inquiries": [
+      "./lib/inquiries/pdf-inspection-worker.mjs",
+      "./node_modules/@hyzyla/pdfium/package.json",
+      "./node_modules/@hyzyla/pdfium/dist/index.esm.base64.js",
+      "./node_modules/@hyzyla/pdfium/dist/pdfium.wasm.base64-*.js",
+    ],
+  },
   allowedDevOrigins: authOrigins.allowedDevHostnames.length
     ? authOrigins.allowedDevHostnames
     : undefined,

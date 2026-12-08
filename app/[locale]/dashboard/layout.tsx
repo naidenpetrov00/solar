@@ -1,6 +1,8 @@
 import { getT } from "@/i18n.server";
 import {
   dashboardCatalogRouteSlug,
+  dashboardContactsRouteSlug,
+  dashboardInquiriesRouteSlug,
   dashboardPromotionsRouteSlug,
   dashboardMaintenanceRouteSlug,
   dashboardProjectsRouteSlug,
@@ -71,6 +73,15 @@ export default async function DashboardLayout({
             label: t("dashboard:pages.dashboard.navigation.orders"),
           },
         ]
+      : []),
+    ...(currentUser && !currentUser.banned && hasPermission(currentUser.role, "inquiries:view")
+      ? [{
+          href: localizedPath(locale, dashboardInquiriesRouteSlug),
+          label: t("dashboard:pages.dashboard.navigation.inquiries"),
+        }]
+      : []),
+    ...(currentUser && !currentUser.banned && hasPermission(currentUser.role, "contacts:view")
+      ? [{ href: localizedPath(locale, dashboardContactsRouteSlug), label: t("dashboard:pages.dashboard.navigation.contacts") }]
       : []),
   ];
 

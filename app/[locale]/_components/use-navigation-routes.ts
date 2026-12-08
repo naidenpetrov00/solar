@@ -1,6 +1,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   isAuthRouteSlug,
+  isDashboardInquiryRouteSlug,
   isDashboardOrderRouteSlug,
   isCustomerOrderRouteSlug,
   isLocaleEquivalentSlug,
@@ -8,6 +9,7 @@ import {
 } from "../_lib/routes";
 import { localizedAuthLanguagePath, localizedAuthPath } from "../_lib/auth-routes";
 import { localizedReturnPath, safePublicReturnPath } from "../_lib/return-paths";
+import { contactFormPath } from "../_lib/contact-form-path";
 import {
   navigationLocales as locales,
   type NavigationRoute,
@@ -40,7 +42,9 @@ export function useNavigationRoutes(locale: string, routes: NavigationRoute[]) {
     activeSlug.startsWith("shop/") ||
     activeSlug.startsWith("products/");
   const localizedRoute = (targetLocale: string) =>
-    isDashboardOrderRouteSlug(activeSlug) || isCustomerOrderRouteSlug(activeSlug)
+    activeSlug === "contact"
+      ? contactFormPath(targetLocale, searchParams)
+      : isDashboardOrderRouteSlug(activeSlug) || isCustomerOrderRouteSlug(activeSlug) || isDashboardInquiryRouteSlug(activeSlug)
       ? localizedReturnPath(locale, targetLocale, currentPath)
       : isCatalogEntity
       ? `/api/catalog/locale-route?${new URLSearchParams({

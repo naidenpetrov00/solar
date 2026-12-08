@@ -1,6 +1,8 @@
 import type { CatalogCategoryPublicationIssue } from "@/lib/catalog/management-category-types";
+import type { CatalogManagementErrorCode } from "@/lib/catalog/management-errors";
 
 export type CatalogActionCode =
+  | CatalogManagementErrorCode
   | "ACTIVE_DEPENDENCY_EXISTS"
   | "ARCHIVED_ANCESTOR"
   | "CREATED"
