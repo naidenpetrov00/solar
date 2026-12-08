@@ -8,6 +8,7 @@
       "catalog": "Catalog",
       "promotions": "Promotions",
         "maintenance": "Maintenance services",
+        "projects": "Projects",
         "users": "Users",
         "orders": "Orders"
       },

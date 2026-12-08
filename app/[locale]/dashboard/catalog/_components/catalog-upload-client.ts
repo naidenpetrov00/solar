@@ -148,7 +148,7 @@ export function prepareCatalogPdf(file: File): PreparedCatalogFile {
 }
 
 export function uploadCatalogFile(
-  authorization: CatalogUploadAuthorization,
+  authorization: Pick<CatalogUploadAuthorization, "url" | "fields">,
   file: File,
   signal: AbortSignal,
   onProgress: (percent: number) => void,

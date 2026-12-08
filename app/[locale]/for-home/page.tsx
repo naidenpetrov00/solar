@@ -1,5 +1,6 @@
 import { getT } from "@/i18n.server";
 import { AudienceScenesMotion } from "../_components/audience-scenes-motion";
+import { PublicProjects } from "../_components/projects/public-projects";
 import { getPageMetadata } from "../_lib/metadata";
 import { HomeJourneySupport } from "./_components/home-journey-support";
 import { HomeSolutions } from "./_components/home-solutions";
@@ -34,6 +35,7 @@ export default async function ForHomePage({
     >
       <AudienceScenesMotion />
       <HomeSolutions locale={locale} t={t} />
+      <PublicProjects locale={locale} destination="for-home" />
       <HomeJourneySupport locale={locale} t={t} />
     </main>
   );

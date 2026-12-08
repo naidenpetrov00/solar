@@ -3,6 +3,7 @@ import {
   dashboardCatalogRouteSlug,
   dashboardPromotionsRouteSlug,
   dashboardMaintenanceRouteSlug,
+  dashboardProjectsRouteSlug,
   dashboardRouteSlug,
   dashboardUsersRouteSlug,
   dashboardOrdersRouteSlug,
@@ -48,6 +49,12 @@ export default async function DashboardLayout({
             label: t("dashboard:pages.dashboard.navigation.maintenance"),
           },
         ]
+      : []),
+    ...(currentUser && hasPermission(currentUser.role, "projects:view")
+      ? [{
+          href: localizedPath(locale, dashboardProjectsRouteSlug),
+          label: t("dashboard:pages.dashboard.navigation.projects"),
+        }]
       : []),
     ...(currentUser && hasPermission(currentUser.role, "customer:view")
       ? [

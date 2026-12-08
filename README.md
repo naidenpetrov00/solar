@@ -305,6 +305,14 @@ For local development, use a dedicated non-production S3-compatible bucket or a 
 
 Migration order is: review and apply the committed database migration, configure bucket read policy/CORS/lifecycle, deploy server-only credentials, and then deploy the application. Never commit credentials. For a future S3-compatible provider, copy `catalog/assets/*` with identical keys and change the endpoint, region, bucket, public base, and credentials. Pending uploads should be allowed to expire before cutover. A non-S3 provider requires a new adapter behind the same narrow boundary; catalog schema, editor, and public presentation remain unchanged.
 
+### Private project photos
+
+Projects reuse the configured S3 bucket and server credentials. Extend the application credential with `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` on `projects/private/*`, and retain those actions on `catalog/pending/*` for upload and copy. Object HEAD uses `s3:GetObject`. Keep the anonymous read policy scoped to `catalog/assets/*`. Both `catalog/pending/projects/*` and `projects/private/*` must deny anonymous reads, and the application credential needs neither bucket listing nor policy administration. Browser CORS still needs only the configured admin origins for signed POSTs.
+
+The browser receives a signed POST for one temporary key, valid for up to 10 minutes. An upload reservation expires after 24 hours. Successful finalization attempts to delete the temporary object immediately. Later project media actions clean a limited batch of expired reservations and retry failed deletions of private originals and thumbnails. Keep the existing two-day bucket lifecycle on `catalog/pending/` as the fallback for temporary objects, including interrupted requests and replays of a still-valid POST. The lifecycle prefix excludes `projects/private/`. If a final copy succeeded before a failed database write, its private objects are removed by application cleanup when the reservation expires. Include `projects/private/*` in backups or storage cutovers alongside the catalog assets.
+
+The editor loads a stored WebP thumbnail from the same-origin `/api/dashboard/projects/<projectId>/photos/<photoId>` route. Each request requires a valid session, the current `projects:view` permission, and a ready photo attached to that project. The route serves the thumbnail with `Cache-Control: private, no-store`. The original and thumbnail stay private at every project status, and 4A exposes no public photo route.
+
 ## Database backup expectation
 
 The named Docker volume provides persistence, not a backup. Create and verify a backup before destructive resets, PostgreSQL upgrades, or risky migrations. The following PowerShell commands create a custom-format backup without exposing the password on the command line:

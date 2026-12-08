@@ -4,25 +4,22 @@ import {
   DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
+  PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
-import sharp from "sharp";
 import {
   catalogStorageProvider,
   CatalogStorageError,
   type CatalogAssetStorage,
 } from "./catalog-asset-storage";
 import { getCatalogStorageConfig } from "./catalog-storage-config";
-import {
-  catalogImageMaxEdge,
-  catalogImageMaxPixels,
-} from "@/lib/catalog/catalog-asset-limits";
+import { inspectUploadImage, storedImageMimeTypes } from "./inspect-upload-image";
 
-const imageMimeTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
-const imageFormats = new Set(["jpeg", "png", "webp"]);
+const projectPendingPrefix = "catalog/pending/projects/";
+const projectPhotoPrefix = "projects/private/";
 
-function assertStorageKey(key: string, prefix: "catalog/pending/" | "catalog/assets/") {
+function assertStorageKey(key: string, prefix: string) {
   if (!key.startsWith(prefix) || key.includes("..") || key.includes("\\")) {
     throw new CatalogStorageError("OBJECT_MISMATCH");
   }
@@ -30,6 +27,10 @@ function assertStorageKey(key: string, prefix: "catalog/pending/" | "catalog/ass
 
 function encodeCopySource(bucket: string, key: string) {
   return `${bucket}/${key.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+function thumbnailKey(objectKey: string) {
+  return `${objectKey}.thumbnail.webp`;
 }
 
 export function safeAttachmentFilename(value: string) {
@@ -93,6 +94,17 @@ export class S3CatalogAssetStorage implements CatalogAssetStorage {
     }
   }
 
+  authorizeProjectPhoto(input: Parameters<CatalogAssetStorage["createDirectUploadAuthorization"]>[0]) {
+    assertStorageKey(input.temporaryKey, projectPendingPrefix);
+    return this.createDirectUploadAuthorization(input);
+  }
+
+  finalizeProjectPhoto(input: Omit<Parameters<CatalogAssetStorage["inspectAndPromoteUpload"]>[0], "purpose">) {
+    assertStorageKey(input.temporaryKey, projectPendingPrefix);
+    assertStorageKey(input.finalKey, projectPhotoPrefix);
+    return this.inspectAndCopyUpload(input, "private, no-store", thumbnailKey(input.finalKey));
+  }
+
   async inspectAndPromoteUpload(input: {
     uploadId: string;
     temporaryKey: string;
@@ -104,6 +116,14 @@ export class S3CatalogAssetStorage implements CatalogAssetStorage {
   }) {
     assertStorageKey(input.temporaryKey, "catalog/pending/");
     assertStorageKey(input.finalKey, "catalog/assets/");
+    return this.inspectAndCopyUpload(input, "public, max-age=31536000, immutable");
+  }
+
+  private async inspectAndCopyUpload(
+    input: Omit<Parameters<CatalogAssetStorage["inspectAndPromoteUpload"]>[0], "purpose">,
+    cacheControl: string,
+    projectThumbnailKey?: string,
+  ) {
     try {
       const head = await this.client.send(
         new HeadObjectCommand({
@@ -122,42 +142,18 @@ export class S3CatalogAssetStorage implements CatalogAssetStorage {
 
       let width: number | null = null;
       let height: number | null = null;
-      if (imageMimeTypes.has(input.mimeType)) {
+      let thumbnail: Buffer | undefined;
+      if (storedImageMimeTypes.has(input.mimeType)) {
         const response = await this.client.send(
           new GetObjectCommand({
             Bucket: this.config.bucket,
             Key: input.temporaryKey,
+            ...(projectThumbnailKey ? { IfMatch: head.ETag } : {}),
           }),
         );
         const body = await response.Body?.transformToByteArray();
         if (!body) throw new CatalogStorageError("OBJECT_MISMATCH");
-        let metadata: sharp.Metadata;
-        try {
-          metadata = await sharp(body, {
-            limitInputPixels: catalogImageMaxPixels,
-          }).metadata();
-        } catch {
-          throw new CatalogStorageError("OBJECT_MISMATCH");
-        }
-        if (
-          !metadata.format ||
-          !imageFormats.has(metadata.format) ||
-          !metadata.width ||
-          !metadata.height ||
-          metadata.width > catalogImageMaxEdge ||
-          metadata.height > catalogImageMaxEdge ||
-          metadata.width * metadata.height > catalogImageMaxPixels ||
-          (metadata.pages ?? 1) > 1
-        ) {
-          throw new CatalogStorageError("OBJECT_MISMATCH");
-        }
-        const expectedMime =
-          metadata.format === "jpeg" ? "image/jpeg" : `image/${metadata.format}`;
-        if (expectedMime !== input.mimeType) {
-          throw new CatalogStorageError("OBJECT_MISMATCH");
-        }
-        width = metadata.width;
-        height = metadata.height;
+        ({ width, height, thumbnail } = await inspectUploadImage(body, input.mimeType, Boolean(projectThumbnailKey)));
       } else if (input.mimeType === "application/pdf") {
         const response = await this.client.send(
           new GetObjectCommand({
@@ -183,10 +179,19 @@ export class S3CatalogAssetStorage implements CatalogAssetStorage {
           MetadataDirective: "REPLACE",
           ContentType: input.mimeType,
           ContentDisposition: input.disposition,
-          CacheControl: "public, max-age=31536000, immutable",
+          CacheControl: cacheControl,
           Metadata: { "upload-id": input.uploadId },
         }),
       );
+      if (projectThumbnailKey && thumbnail) {
+        await this.client.send(new PutObjectCommand({
+          Bucket: this.config.bucket,
+          Key: projectThumbnailKey,
+          Body: thumbnail,
+          ContentType: "image/webp",
+          CacheControl: cacheControl,
+        }));
+      }
       return {
         mimeType: input.mimeType,
         byteSize: input.byteSize,
@@ -207,6 +212,31 @@ export class S3CatalogAssetStorage implements CatalogAssetStorage {
     ).toString();
   }
 
+  async readProjectThumbnail(objectKey: string) {
+    assertStorageKey(objectKey, projectPhotoPrefix);
+    const response = await this.client.send(new GetObjectCommand({
+      Bucket: this.config.bucket,
+      Key: thumbnailKey(objectKey),
+    }));
+    return { body: response.Body?.transformToWebStream() ?? null, byteSize: response.ContentLength };
+  }
+
+  async readProjectOriginal(objectKey: string) {
+    assertStorageKey(objectKey, projectPhotoPrefix);
+    const response = await this.client.send(new GetObjectCommand({
+      Bucket: this.config.bucket,
+      Key: objectKey,
+    }));
+    return response.Body?.transformToByteArray() ?? null;
+  }
+
+  async deleteProjectPhotoObject(objectKey: string) {
+    const prefix = objectKey.startsWith(projectPendingPrefix) ? projectPendingPrefix : projectPhotoPrefix;
+    assertStorageKey(objectKey, prefix);
+    await this.deleteStorageObject(objectKey);
+    if (prefix === projectPhotoPrefix) await this.deleteStorageObject(thumbnailKey(objectKey));
+  }
+
   async deleteObject(objectKey: string) {
     if (
       !objectKey.startsWith("catalog/pending/") &&
@@ -217,6 +247,10 @@ export class S3CatalogAssetStorage implements CatalogAssetStorage {
     if (objectKey.includes("..") || objectKey.includes("\\")) {
       throw new CatalogStorageError("OBJECT_MISMATCH");
     }
+    await this.deleteStorageObject(objectKey);
+  }
+
+  private async deleteStorageObject(objectKey: string) {
     try {
       await this.client.send(
         new DeleteObjectCommand({

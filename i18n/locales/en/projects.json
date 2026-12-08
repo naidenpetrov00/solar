@@ -1,0 +1,126 @@
+{
+  "public": {
+    "heading": "Completed projects",
+    "empty": "No projects have been published yet.",
+    "viewAll": "View all projects",
+    "gallery": {
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "position": "Photo {{current}} of {{total}}",
+      "unavailable": "The photo couldn’t load."
+    },
+    "finance": {
+      "installationCost": "Installation cost",
+      "constructionCost": "Construction cost",
+      "billBefore": "Average monthly bill before",
+      "billAfter": "Average monthly bill after",
+      "electricityRevenue": "Actual revenue from electricity sales"
+    }
+  },
+  "title": "Projects",
+  "newProject": "New project",
+  "creating": "Creating…",
+  "empty": "Create your first project to add content and photos.",
+  "untitled": "Untitled project",
+  "editor": "Edit project",
+  "edit": "Edit",
+  "back": "Back to projects",
+  "featured": "On the homepage",
+  "types": {
+    "home": "Home",
+    "business": "Business",
+    "investor_park": "Solar investment park"
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "hidden": "Hidden"
+  },
+  "editorCopy": {
+    "type": "Project type",
+    "selectType": "Select a type",
+    "locality": "Locality (optional)",
+    "content": "Content",
+    "translationHelp": "Bulgarian and English are required for publication. Turkish and Ukrainian are optional.",
+    "languagePicker": "Content language",
+    "languages": {
+      "bg": "Bulgarian",
+      "en": "English",
+      "tr": "Turkish",
+      "uk": "Ukrainian"
+    },
+    "complete": "Complete",
+    "incomplete": "Incomplete",
+    "projectTitle": "Title",
+    "description": "Short description",
+    "descriptionHelp": "Describe the work completed in 1–2 sentences.",
+    "photos": "Photos",
+    "photoHelp": "The first photo is the cover. Publishing requires at least one. Up to 12 JPEG, PNG or WebP photos, up to 10 MiB each.",
+    "addPhotos": "Add photos",
+    "uploadProgress": "Upload progress",
+    "cover": "Cover",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove",
+    "removeConfirm": "Remove this photo from the project?",
+    "retry": "Retry",
+    "dismiss": "Discard file",
+    "photoAdded": "Photo added.",
+    "photoMoved": "Photo order saved.",
+    "photoRemoved": "Photo removed.",
+    "photoFormatError": "Choose a readable JPEG, PNG or WebP file up to 10 MiB.",
+    "money": "Optional amounts (EUR)",
+    "moneyTypeHelp": "Select a project type to see the applicable fields.",
+    "cost": "Installation cost",
+    "parkCost": "Construction cost",
+    "billBefore": "Average monthly bill before",
+    "billAfter": "Average monthly bill after",
+    "comparableBills": "The two bills cover comparable periods",
+    "revenue": "Actual revenue from electricity sales",
+    "revenueFrom": "Start month",
+    "revenueTo": "End month",
+    "monthPlaceholder": "YYYY-MM",
+    "periodHelp": "Enter the start and end month and year for this revenue.",
+    "changeTypeConfirm": "Changing the type will clear the amounts entered. Continue?",
+    "publication": "Publication",
+    "needType": "Select a project type.",
+    "needBulgarian": "Add a title and description in Bulgarian.",
+    "needEnglish": "Add a title and description in English.",
+    "needPhoto": "Add at least one photo.",
+    "publishedDetail": "The project is published. Saved changes take effect immediately.",
+    "ready": "The basic publishing requirements are met.",
+    "save": "Save",
+    "publish": "Publish",
+    "hide": "Hide",
+    "saving": "Saving…",
+    "saved": "Changes saved.",
+    "hidden": "Project hidden.",
+    "unsaved": "You have unsaved changes or unfinished uploads. Leave the editor?",
+    "fields": {
+      "required": "Complete this field.",
+      "invalid": "Check the value entered."
+    },
+    "errors": {
+      "forbidden": "You do not have permission to do this.",
+      "missing": "The project or photo is no longer available.",
+      "invalid": "Check the fields and publication requirements.",
+      "stale": "The project has changed. Reload the editor and review the changes.",
+      "storage": "The photo could not be saved. Retry or upload a different file.",
+      "photoLimit": "You can add up to 12 photos to the project.",
+      "lastPhoto": "Hide the project before removing its last photo.",
+      "expired": "The upload expired. Discard the file and select it again.",
+      "network": "The connection was interrupted. Try again."
+    },
+    "types": {
+      "home": "Home",
+      "business": "Business",
+      "investor_park": "Solar investment park"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "hidden": "Hidden"
+    },
+    "featured": "On the homepage"
+  }
+}

@@ -7,6 +7,7 @@ import {
   customerOrdersRouteSlug,
   isCustomerOrderRouteSlug,
   isDashboardOrderRouteSlug,
+  isDashboardProjectRouteSlug,
   localizedPath,
   publicUtilityRouteSlugs,
   routeDefinitions,
@@ -146,6 +147,7 @@ export function safeAuthReturnPath(
     slug === dashboardPromotionsRouteSlug ||
     slug === dashboardUsersRouteSlug
     || isDashboardOrderRouteSlug(slug)
+    || isDashboardProjectRouteSlug(slug)
     || slug === customerOrdersRouteSlug
     || isCustomerOrderRouteSlug(slug)
     ? safePath

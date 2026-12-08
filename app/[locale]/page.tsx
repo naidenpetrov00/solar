@@ -6,6 +6,7 @@ import { HomepageArrow } from "./_components/homepage-arrow";
 import { HomepageContact } from "./_components/homepage-contact";
 import { HomepageDirections } from "./_components/homepage-directions";
 import { HomepageProcess } from "./_components/homepage-process";
+import { PublicProjects } from "./_components/projects/public-projects";
 import { getPageMetadata } from "./_lib/metadata";
 import { localizedPath } from "./_lib/routes";
 
@@ -125,6 +126,7 @@ export default async function HomePage({
 
       <HomepageDirections locale={locale} t={t} />
       <HomepageProcess t={t} />
+      <PublicProjects locale={locale} destination="home" />
       <HomepageContact locale={locale} t={t} />
     </main>
   );

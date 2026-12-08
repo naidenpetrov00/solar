@@ -28,6 +28,8 @@
 @import "./styles/auth-actions.css";
 @import "./styles/auth-state.css";
 @import "./styles/dashboard-layout.css";
+@import "./styles/project-admin.css";
+@import "./styles/public-projects.css";
 @import "./styles/users-toolbar.css";
 @import "./styles/users-ledger.css";
 @import "./styles/users-detail.css";

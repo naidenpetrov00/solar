@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
     : undefined,
   images: {
     qualities: [75, 90],
+    // Project photos must go straight to their status-checked route.
+    localPatterns: [
+      { pathname: "/images/**" },
+      { pathname: "/_next/static/media/**" },
+      ...["file", "globe", "next", "vercel", "window"].map((name) => ({ pathname: `/${name}.svg` })),
+    ],
     ...(storagePattern
       ? {
           remotePatterns: [storagePattern],

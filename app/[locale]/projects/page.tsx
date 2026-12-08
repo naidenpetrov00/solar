@@ -1,5 +1,4 @@
-import { getT } from "@/i18n.server";
-import { PageTitle } from "../_components/page-title";
+import { PublicProjects } from "../_components/projects/public-projects";
 import { getPageMetadata } from "../_lib/metadata";
 
 export async function generateMetadata({
@@ -18,6 +17,9 @@ export async function generateMetadata({
 
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const { t } = await getT("common", { lng: locale });
-  return <PageTitle title={t("pages.projects.title")} />;
+  return (
+    <main id="main-content">
+      <PublicProjects locale={locale} destination="projects" />
+    </main>
+  );
 }

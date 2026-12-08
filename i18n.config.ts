@@ -23,6 +23,7 @@ const i18nConfig = {
     "customerOrders",
     "notifications",
     "maintenance",
+    "projects",
   ],
   localeInPath: true,
   localeParamName: "locale",

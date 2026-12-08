@@ -16,6 +16,7 @@ export const dashboardRouteSlug = "dashboard";
 export const dashboardCatalogRouteSlug = "dashboard/catalog";
 export const dashboardPromotionsRouteSlug = "dashboard/catalog/promotions";
 export const dashboardMaintenanceRouteSlug = "dashboard/services/maintenance";
+export const dashboardProjectsRouteSlug = "dashboard/projects";
 export const dashboardUsersRouteSlug = "dashboard/users";
 export const dashboardOrdersRouteSlug = "dashboard/orders";
 export const customerOrdersRouteSlug = "account/orders";
@@ -25,6 +26,16 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}
 
 export function dashboardOrderRouteSlug(orderId: string) {
   return `${dashboardOrdersRouteSlug}/${orderId}`;
+}
+
+export function dashboardProjectRouteSlug(projectId: string) {
+  return `${dashboardProjectsRouteSlug}/${projectId}`;
+}
+
+export function isDashboardProjectRouteSlug(slug: string) {
+  const prefix = `${dashboardProjectsRouteSlug}/`;
+  return slug === dashboardProjectsRouteSlug ||
+    (slug.startsWith(prefix) && uuidPattern.test(slug.slice(prefix.length)));
 }
 
 export function customerOrderRouteSlug(orderId: string) {
@@ -98,6 +109,7 @@ export function isLocaleEquivalentSlug(slug: string) {
     slug === dashboardCatalogRouteSlug ||
     slug === dashboardPromotionsRouteSlug ||
     slug === dashboardMaintenanceRouteSlug ||
+    isDashboardProjectRouteSlug(slug) ||
     slug === dashboardUsersRouteSlug ||
     isDashboardOrderRouteSlug(slug) ||
     isCustomerOrderRouteSlug(slug) ||
