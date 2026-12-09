@@ -20,8 +20,7 @@ const maintenanceItems = [
   "technical",
 ] as const;
 
-// Temporary generated imagery. Replace with verified company photography.
-const maintenanceImage = "/images/maintenance-temporary-illustration.webp";
+const maintenanceImage = "/images/solar-field-overview.webp";
 
 export function BusinessScopeSupport({
   locale,

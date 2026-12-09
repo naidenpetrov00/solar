@@ -6,12 +6,10 @@ import { formatCurrencyMinor } from "../../_lib/catalog-format";
 import { maintenanceContactPath } from "../_lib/maintenance-contact-path";
 import type { MaintenanceTranslate } from "./maintenance-types";
 
-// All imagery is temporary and must be replaced with verified company photography.
-// Panel cleaning is pre-existing; grounds care and technical assessment were generated for this page.
 const serviceMedia = {
-  "panel-cleaning": "/images/maintenance-temporary-illustration.webp",
-  "grounds-care": "/images/maintenance-grounds-care-temporary.webp",
-  "technical-maintenance": "/images/maintenance-technical-temporary.webp",
+  "panel-cleaning": "/images/solar-panel-surface.webp",
+  "grounds-care": "/images/solar-array-and-terrain.webp",
+  "technical-maintenance": "/images/residential-indoor-installation.webp",
 } as const;
 
 function frequencyPrice(
@@ -69,7 +67,7 @@ export function MaintenanceServiceScene({
           alt={t(`${itemKey}.imageAlt`)}
           className="maintenance-cover-image"
           fill
-          quality={88}
+          quality={90}
           sizes="(min-width: 64rem) 56vw, 100vw"
           src={serviceMedia[service.code]}
         />

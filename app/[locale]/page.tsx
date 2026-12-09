@@ -10,12 +10,10 @@ import { PublicProjects } from "./_components/projects/public-projects";
 import { getPageMetadata } from "./_lib/metadata";
 import { localizedPath } from "./_lib/routes";
 
-// Temporary image: https://unsplash.com/photos/n2Q4QtRNeUg (Unsplash License).
-// Replace the file at this path and adjust the focal points here if needed.
 const heroMedia = {
-  src: "/images/welcome-solar-hero.jpg",
-  desktopFocalPoint: "50% 50%",
-  mobileFocalPoint: "58% 50%",
+  src: "/images/solar-field-rows.webp",
+  desktopFocalPoint: "50% 25%",
+  mobileFocalPoint: "38% 55%",
 } as const;
 
 export async function generateMetadata({

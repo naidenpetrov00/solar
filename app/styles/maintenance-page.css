@@ -99,7 +99,7 @@
 }
 
 .maintenance-hero-media img {
-  object-position: 30% center;
+  object-position: 52% 66%;
   filter: saturate(0.82) contrast(1.06);
 }
 
@@ -213,15 +213,16 @@
 }
 
 .maintenance-service-scene--panel-cleaning .maintenance-service-media img {
-  object-position: 38% center;
+  object-position: 60% 70%;
 }
 
 .maintenance-service-scene--grounds-care .maintenance-service-media img {
-  object-position: 57% center;
+  object-position: 50% 64%;
 }
 
 .maintenance-service-scene--technical-maintenance .maintenance-service-media img {
-  object-position: 48% center;
+  object-fit: contain;
+  object-position: center;
 }
 
 .maintenance-service-media img {

@@ -71,19 +71,19 @@
           "panel-cleaning": {
             "title": "Panel cleaning",
             "description": "Photovoltaic panel cleaning based on the condition and needs of the site.",
-            "imageAlt": "A specialist cleans rows of photovoltaic panels",
+            "imageAlt": "Close-up of the surface of photovoltaic panels",
             "cta": "Enquire about panel cleaning"
           },
           "grounds-care": {
             "title": "Mowing and grounds care",
             "description": "Vegetation and access care around solar arrays, arranged for the needs of a specific site.",
-            "imageAlt": "A specialist mows grass between rows of photovoltaic panels",
+            "imageAlt": "Ground between rows at a ground-mounted solar installation",
             "cta": "Enquire about grounds care"
           },
           "technical-maintenance": {
             "title": "Technical assessment and maintenance",
             "description": "A condition assessment followed by technical work based on the needs identified for the system.",
-            "imageAlt": "A technician reviews readings beside closed solar-system equipment",
+            "imageAlt": "Inverter, batteries and electrical panel inside a room",
             "assessmentTitle": "Free initial technical assessment",
             "assessmentDescription": "The initial assessment is free. If needed, a site visit is arranged separately.",
             "cta": "Enquire about technical maintenance"

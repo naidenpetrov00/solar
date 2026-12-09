@@ -14,8 +14,7 @@ const journeySteps = [
 ] as const;
 const maintenanceItems = ["cleaning", "inspection", "technical"] as const;
 
-// Temporary generated imagery. Replace with verified company photography.
-const maintenanceImage = "/images/maintenance-temporary-illustration.webp";
+const maintenanceImage = "/images/rooftop-panel-row.webp";
 
 export function HomeJourneySupport({
   locale,

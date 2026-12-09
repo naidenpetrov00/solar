@@ -108,7 +108,7 @@
 }
 
 .welcome-direction-home .welcome-direction-media img {
-  object-position: 58% center;
+  object-position: 56% 65%;
 }
 
 .welcome-direction-business .welcome-direction-media img {
@@ -116,11 +116,11 @@
 }
 
 .welcome-direction-maintenance .welcome-direction-media img {
-  object-position: 58% center;
+  object-position: 58% 67%;
 }
 
 .welcome-direction-shop .welcome-direction-media img {
-  object-position: 55% center;
+  object-position: 55% 65%;
 }
 
 @media (min-width: 48rem) {

@@ -71,19 +71,19 @@
           "panel-cleaning": {
             "title": "Panel temizliği",
             "description": "Tesisin durumuna ve ihtiyaçlarına göre fotovoltaik panel temizliği.",
-            "imageAlt": "Bir uzman fotovoltaik panel sıralarını temizliyor",
+            "imageAlt": "Fotovoltaik panellerin yüzeyinin yakından görünümü",
             "cta": "Panel temizliği talebi gönderin"
           },
           "grounds-care": {
             "title": "Biçme ve arazi bakımı",
             "description": "Güneş paneli dizilerinin çevresindeki bitki örtüsünün ve erişim alanlarının tesise göre bakımı.",
-            "imageAlt": "Bir uzman fotovoltaik panel sıraları arasındaki çimi biçiyor",
+            "imageAlt": "Yere monte edilen güneş panellerinin sıraları arasındaki zemin",
             "cta": "Arazi bakımı talebi gönderin"
           },
           "technical-maintenance": {
             "title": "Teknik değerlendirme ve bakım",
             "description": "Sistemde belirlenen ihtiyaçlara göre durum değerlendirmesi ve ardından teknik çalışma.",
-            "imageAlt": "Bir teknisyen kapalı güneş enerjisi ekipmanının yanında ölçümleri inceliyor",
+            "imageAlt": "Bir odada bulunan inverter, bataryalar ve elektrik panosu",
             "assessmentTitle": "Ücretsiz ilk teknik değerlendirme",
             "assessmentDescription": "İlk değerlendirme ücretsizdir. Gerekirse yerinde ziyaret ayrıca planlanır.",
             "cta": "Teknik bakım talebi gönderin"

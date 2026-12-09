@@ -82,7 +82,7 @@
 @media (min-width: 56rem) {
   .layout:has(.contactColumn) { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
   .layout > .formSection:only-child { max-width: 46rem; }
-  .photo { display: block; min-height: 12rem; aspect-ratio: 2.2; background: url('/images/maintenance-temporary-illustration.webp') 75% 55% / cover no-repeat; }
+  .photo { display: block; min-height: 12rem; aspect-ratio: 2.2; background: url('/images/rooftop-panel-row.webp') 50% 68% / cover no-repeat; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

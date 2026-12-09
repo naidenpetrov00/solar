@@ -45,7 +45,7 @@
 }
 
 .home-audience-hero-media img {
-  object-position: 61% center;
+  object-position: 60% 65%;
   filter: saturate(0.9) contrast(1.02);
 }
 
@@ -102,15 +102,27 @@
 }
 
 .home-autonomy-media {
-  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-width: 0;
   order: 2;
-  min-height: clamp(22rem, 82vw, 38rem);
-  overflow: hidden;
+  margin: 0;
+  padding: 0 1.25rem 3rem;
 }
 
 .home-autonomy-media img {
-  object-position: 56% center;
-  filter: saturate(0.82) contrast(1.05);
+  display: block;
+  width: min(100%, 32rem);
+  height: auto;
+}
+
+.home-autonomy-media figcaption {
+  width: min(100%, 32rem);
+  color: var(--audience-dark-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 
 .home-autonomy-copy {
@@ -348,14 +360,17 @@
   }
 
   .home-audience-hero-media { min-height: calc(100svh - 4.5rem); }
-  .home-audience-hero-media img { object-position: 57% center; }
+  .home-audience-hero-media img { object-position: 58% 58%; }
 
   .home-autonomy {
     min-height: 46rem;
     grid-template-columns: minmax(0, 6fr) minmax(36rem, 7fr);
   }
 
-  .home-autonomy-media { order: 1; }
+  .home-autonomy-media {
+    order: 1;
+    padding: 3rem clamp(1.5rem, 4vw, 4rem);
+  }
   .home-autonomy-copy { order: 2; }
 
   .home-autonomy-copy {

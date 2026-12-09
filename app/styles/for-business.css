@@ -113,7 +113,7 @@
 }
 
 .business-park-media img {
-  object-position: 50% center;
+  object-position: 50% 25%;
   filter: saturate(0.82) contrast(1.08);
 }
 

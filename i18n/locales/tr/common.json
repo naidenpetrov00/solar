@@ -125,7 +125,8 @@
       "autonomy": {
         "title": "Ev için bağımsız elektrik.",
         "description": "Eksiksiz çözüm; enerji üretimini, depolamayı ve yönetimi bir araya getirir. Kapasite ve yapılandırma, belirli mülke ve tüketimine göre belirlenir.",
-        "imageAlt": "Ev tipi batarya depolama ve enerji yönetim sistemi.",
+        "imageAlt": "İç mekâna monte edilmiş inverter, bataryalar ve elektrik panosu.",
+        "imageCaption": "Ev tipi bir güneş enerjisi kurulumuna içeriden bakış. İnverter, bataryalar ve elektrik panosu aynı alana yerleştirilmiş.",
         "parts": {
           "production": {
             "title": "Güneş enerjisi üretimi",
@@ -169,7 +170,7 @@
       "support": {
         "title": "Kurulumdan sonra sistem bakımı.",
         "description": "Düzenli bakım, ev tipi güneş enerjisi sisteminin zaman içinde güvenilir çalışmasını destekler.",
-        "imageAlt": "Bir fotovoltaik tesiste panellerin temizlenmesi.",
+        "imageAlt": "Metal çatı üzerinde bir sıra fotovoltaik panel.",
         "items": {
           "cleaning": "Panel temizliği",
           "inspection": "İnceleme ve kontroller",
@@ -222,7 +223,7 @@
       "maintenance": {
         "title": "Çalışan sistem için düzenli bakım.",
         "description": "Bakım, mülkün ihtiyaçlarına göre sahanın ve tesisatın teknik durumunun bakımını kapsar.",
-        "imageAlt": "Bir fotovoltaik tesiste panellerin temizlenmesi.",
+        "imageAlt": "Yere monte edilen bir güneş enerjisi tesisindeki panel sıraları.",
         "items": {
           "cleaning": "Panel temizliği",
           "siteCare": "Biçme ve saha bakımı",

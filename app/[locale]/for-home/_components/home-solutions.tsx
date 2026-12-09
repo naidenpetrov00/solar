@@ -6,10 +6,9 @@ type Translate = (key: string) => string;
 
 const autonomyParts = ["production", "storage", "management"] as const;
 
-// Temporary generated imagery. Replace with verified company photography.
 const homeMedia = {
-  residence: "/images/home-temporary-illustration.webp",
-  autonomy: "/images/home-autonomy-temporary.webp",
+  residence: "/images/residential-roof.webp",
+  autonomy: "/images/residential-indoor-installation.webp",
 } as const;
 
 export function HomeSolutions({
@@ -62,16 +61,6 @@ export function HomeSolutions({
         id="home-autonomy"
         aria-labelledby="home-autonomy-heading"
       >
-        <div className="home-autonomy-media audience-scene-media">
-          <Image
-            alt={t("pages.forHome.autonomy.imageAlt")}
-            className="audience-cover-image"
-            fill
-            quality={90}
-            sizes="(min-width: 64rem) 50vw, 100vw"
-            src={homeMedia.autonomy}
-          />
-        </div>
         <div className="home-autonomy-copy audience-scene-copy">
           <h2 id="home-autonomy-heading">
             {t("pages.forHome.autonomy.title")}
@@ -97,6 +86,17 @@ export function HomeSolutions({
             {t("pages.forHome.autonomy.waterNote")}
           </p>
         </div>
+        <figure className="home-autonomy-media audience-scene-media">
+          <Image
+            alt={t("pages.forHome.autonomy.imageAlt")}
+            height={1320}
+            quality={90}
+            sizes="(min-width: 64rem) 36vw, (min-width: 40rem) 32rem, 100vw"
+            src={homeMedia.autonomy}
+            width={990}
+          />
+          <figcaption>{t("pages.forHome.autonomy.imageCaption")}</figcaption>
+        </figure>
       </section>
 
       <section

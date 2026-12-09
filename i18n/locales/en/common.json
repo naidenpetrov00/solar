@@ -125,7 +125,8 @@
       "autonomy": {
         "title": "Autonomous electricity for the home.",
         "description": "A complete solution combines energy production, storage and management. Capacity and configuration are determined for the specific property and its consumption.",
-        "imageAlt": "Home battery storage and energy management system.",
+        "imageAlt": "Inverter, batteries and electrical panel installed indoors.",
+        "imageCaption": "A look inside a home solar installation. The inverter, batteries and electrical panel are fitted together.",
         "parts": {
           "production": {
             "title": "Solar production",
@@ -169,7 +170,7 @@
       "support": {
         "title": "Care for the system after installation.",
         "description": "Periodic care supports the reliable operation of a household solar system over time.",
-        "imageAlt": "Cleaning panels at a photovoltaic installation.",
+        "imageAlt": "A row of photovoltaic panels on a metal roof.",
         "items": {
           "cleaning": "Panel cleaning",
           "inspection": "Inspection and checks",
@@ -222,7 +223,7 @@
       "maintenance": {
         "title": "Periodic care for an operating system.",
         "description": "Maintenance covers the site and the technical condition of the installation according to the property’s needs.",
-        "imageAlt": "Cleaning panels at a photovoltaic installation.",
+        "imageAlt": "Rows of panels at a ground-mounted solar installation.",
         "items": {
           "cleaning": "Panel cleaning",
           "siteCare": "Mowing and site care",

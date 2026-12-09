@@ -4,11 +4,9 @@ import { audienceContactPath } from "../../_lib/audience-contact-path";
 
 type Translate = (key: string) => string;
 
-// Temporary generated warehouse image and licensed solar-park image.
-// Solar park source: https://unsplash.com/photos/n2Q4QtRNeUg (Unsplash License).
 const businessMedia = {
-  property: "/images/business-temporary-illustration.webp",
-  park: "/images/welcome-solar-hero.jpg",
+  property: "/images/commercial-rooftop.webp",
+  park: "/images/solar-field-rows.webp",
 } as const;
 
 export function BusinessDirections({

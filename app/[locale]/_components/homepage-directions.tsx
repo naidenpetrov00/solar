@@ -6,27 +6,26 @@ import { HomepageDirectionsMotion } from "./homepage-directions-motion";
 
 type Translate = (key: string) => string;
 
-// Temporary generated illustrations. Replace with verified company photography.
 const directionScenes = [
   {
     id: "home",
     route: "for-home",
-    image: "/images/home-temporary-illustration.webp",
+    image: "/images/residential-roof-detail.webp",
   },
   {
     id: "business",
     route: "for-business",
-    image: "/images/business-temporary-illustration.webp",
+    image: "/images/commercial-rooftop.webp",
   },
   {
     id: "maintenance",
     route: "maintenance",
-    image: "/images/maintenance-temporary-illustration.webp",
+    image: "/images/solar-field-overview.webp",
   },
   {
     id: "shop",
     route: "shop",
-    image: "/images/shop-temporary-illustration.webp",
+    image: "/images/rooftop-panel-row.webp",
   },
 ] as const;
 

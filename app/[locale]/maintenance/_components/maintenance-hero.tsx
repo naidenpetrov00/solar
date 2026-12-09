@@ -2,8 +2,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/button";
 import type { MaintenanceTranslate } from "./maintenance-types";
 
-// Temporary image generated for this page. It is not company project photography.
-const maintenanceHeroImage = "/images/maintenance-hero-temporary.webp";
+const maintenanceHeroImage = "/images/solar-field-overview.webp";
 
 export function MaintenanceHero({
   contactHref,
