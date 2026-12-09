@@ -94,6 +94,7 @@ export default async function DashboardLayout({
         <DashboardNavigation
           ariaLabel={t("accessibility.dashboardNavigation")}
           items={items}
+          toggleLabel={t("dashboard:pages.dashboard.navigation.toggle")}
         />
       </aside>
       {children}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/button";
-import type { PublicMaintenanceService } from "@/lib/maintenance/model";
+import type { PublicMaintenanceFrequency, PublicMaintenanceService } from "@/lib/maintenance/model";
 import { AudienceArrow } from "../../_components/audience-arrow";
 import { formatCurrencyMinor } from "../../_lib/catalog-format";
 import { maintenanceContactPath } from "../_lib/maintenance-contact-path";
@@ -14,20 +14,15 @@ const serviceMedia = {
 
 function frequencyPrice(
   locale: string,
-  service: PublicMaintenanceService,
-  amountCents: string | null,
+  { amountCents, priceUnit, priceUnitEn }: PublicMaintenanceFrequency,
   t: MaintenanceTranslate,
 ) {
-  if (service.code === "technical-maintenance") return null;
   if (amountCents === null) return null;
 
   const amount = formatCurrencyMinor(locale, amountCents);
-  return t(
-    service.code === "panel-cleaning"
-      ? "pages.public.pricing.fromPerPanel"
-      : "pages.public.pricing.from",
-    { amount },
-  );
+  const price = t("pages.public.pricing.from", { amount });
+  const unit = locale === "bg" ? priceUnit : priceUnitEn;
+  return unit ? `${price} ${unit}` : price;
 }
 
 export function MaintenanceServiceScene({
@@ -85,30 +80,29 @@ export function MaintenanceServiceScene({
           </div>
         ) : null}
 
-        <ul
-          className="maintenance-price-list"
-          aria-label={t("pages.public.pricing.label")}
-        >
-          {frequencies.map(({ key, label, value }) => {
-            const price = frequencyPrice(
-              locale,
-              service,
-              value.amountCents,
-              t,
-            );
-            return (
-              <li key={key}>
-                <span>{label}</span>
-                {price ? <strong>{price}</strong> : null}
-              </li>
-            );
-          })}
-        </ul>
-        {service.code === "technical-maintenance" && frequencies.length > 0 ? (
-          <strong className="maintenance-technical-price">
-            {t("pages.public.pricing.afterInspection")}
-          </strong>
-        ) : null}
+        <div className={service.code === "technical-maintenance" ? "maintenance-paid-work" : undefined}>
+          {service.code === "technical-maintenance" ? <h4>{t(`${itemKey}.paidTitle`)}</h4> : null}
+          <ul
+            className="maintenance-price-list"
+            aria-label={t("pages.public.pricing.label")}
+          >
+            {frequencies.map(({ key, label, value }) => {
+              const price = frequencyPrice(locale, value, t);
+              return (
+                <li key={key}>
+                  <span>{label}</span>
+                  {price ? <strong>{price}</strong> : null}
+                </li>
+              );
+            })}
+          </ul>
+          {service.code === "technical-maintenance" && frequencies.length > 0 ? (
+            <strong className="maintenance-technical-price">
+              {t("pages.public.pricing.afterInspection")}
+            </strong>
+          ) : null}
+
+        </div>
 
         <ButtonLink
           className="maintenance-service-action"

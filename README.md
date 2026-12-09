@@ -220,9 +220,9 @@ Both `administrator` and `admin` roles have `catalog:view` and `catalog:manage`;
 
 ## Maintenance service administration
 
-Maintenance administration uses exactly three fixed service codes: `panel-cleaning`, `grounds-care`, and `technical-maintenance`. Their public names and explanatory copy remain in the localization resources; administrators can change only visibility, one-time and periodic availability, and the one-time and periodic EUR amounts for panel cleaning and grounds care. Amounts are stored as positive integer euro cents. Technical maintenance never stores an amount; its future public price-after-inspection wording remains application-owned localized copy.
+Maintenance administration uses exactly three fixed service codes: `panel-cleaning`, `grounds-care`, and `technical-maintenance`. Administrators manage visibility, one-time and periodic availability, and EUR prices for panel cleaning and grounds care. Each frequency has an optional unit that appears after the formatted amount and is shared across locales. Amounts are stored as positive integer euro cents. Technical maintenance uses localized price-after-inspection copy.
 
-Both `administrator` and `admin` roles have `maintenance:view` and `maintenance:manage`; customers have neither. The dashboard route is `/dashboard/services/maintenance`. Public maintenance components must use the typed read boundary in `lib/maintenance/public.ts` rather than querying Drizzle directly. That read returns only active services in canonical order and exposes each frequency as `available` plus an exact decimal-string `amountCents`. It does not format prices, return translated price text, or choose public units.
+Both `administrator` and `admin` roles have `maintenance:view` and `maintenance:manage`. The dashboard route is `/dashboard/services/maintenance`. Public maintenance components use the typed read boundary in `lib/maintenance/public.ts`. That read provides active services in canonical order with `available`, an exact decimal-string `amountCents`, and the optional administrator-entered `priceUnit` for each frequency.
 
 The fixed records are not created by ordinary reads or dashboard mutations. After the maintenance schema migration has been reviewed and applied, initialize missing records with:
 

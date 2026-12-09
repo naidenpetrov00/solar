@@ -26,6 +26,8 @@ export async function listPublicMaintenanceServices(): Promise<
           row.oneTimeAvailable && row.oneTimePriceCents !== null
             ? row.oneTimePriceCents.toString()
             : null,
+        priceUnit: row.oneTimeAvailable ? row.oneTimePriceUnit : null,
+        priceUnitEn: row.oneTimeAvailable ? row.oneTimePriceUnitEn : null,
       },
       periodic: {
         available: row.periodicAvailable,
@@ -33,6 +35,8 @@ export async function listPublicMaintenanceServices(): Promise<
           row.periodicAvailable && row.periodicPriceCents !== null
             ? row.periodicPriceCents.toString()
             : null,
+        priceUnit: row.periodicAvailable ? row.periodicPriceUnit : null,
+        priceUnitEn: row.periodicAvailable ? row.periodicPriceUnitEn : null,
       },
     }));
 }

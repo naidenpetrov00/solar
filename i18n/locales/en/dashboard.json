@@ -4,6 +4,7 @@
       "title": "Dashboard",
       "description": "A central workspace for the site's administration tools.",
       "navigation": {
+        "toggle": "Show sections",
         "overview": "Overview",
       "catalog": "Catalog",
       "promotions": "Promotions",

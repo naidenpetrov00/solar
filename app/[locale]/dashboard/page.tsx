@@ -1,3 +1,4 @@
+import { ButtonLink } from "@/components/button";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
@@ -8,6 +9,9 @@ import { getPrivatePageMetadata } from "../_lib/metadata";
 import {
   accessDeniedRouteSlug,
   dashboardRouteSlug,
+  dashboardInquiriesRouteSlug,
+  dashboardOrdersRouteSlug,
+  dashboardProjectsRouteSlug,
   localizedPath,
 } from "../_lib/routes";
 import { localizedAuthPath } from "../_lib/auth-routes";
@@ -44,6 +48,12 @@ export default async function DashboardPage({
 
   const { t } = await getT(["common", "dashboard"], { lng: locale });
 
+  const shortcuts = [
+    ...(!currentUser.banned && hasPermission(currentUser.role, "inquiries:view") ? [{ slug: dashboardInquiriesRouteSlug, key: "inquiries" }] : []),
+    ...(hasPermission(currentUser.role, "order:view") ? [{ slug: dashboardOrdersRouteSlug, key: "orders" }] : []),
+    ...(hasPermission(currentUser.role, "projects:view") ? [{ slug: dashboardProjectsRouteSlug, key: "projects" }] : []),
+  ];
+
   return (
     <main id="main-content" className="dashboard-main">
       <header className="dashboard-introduction">
@@ -57,7 +67,13 @@ export default async function DashboardPage({
         <h2 id="dashboard-overview-title">
           {t("dashboard:pages.dashboard.overview.title")}
         </h2>
-        <p>{t("dashboard:pages.dashboard.overview.description")}</p>
+        <div className="dashboard-overview-links">
+          {shortcuts.map(({ slug, key }) => (
+            <ButtonLink key={slug} href={localizedPath(locale, slug)} variant="secondary">
+              {t(`dashboard:pages.dashboard.navigation.${key}`)}
+            </ButtonLink>
+          ))}
+        </div>
       </section>
     </main>
   );

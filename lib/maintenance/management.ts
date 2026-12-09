@@ -11,7 +11,10 @@ import {
   getMaintenanceActorRole,
   listMaintenanceServiceRows,
 } from "@/lib/maintenance/repository";
-import { validateMaintenanceServiceInput } from "@/lib/maintenance/validation";
+import {
+  type RawMaintenanceServiceInput,
+  validateMaintenanceServiceInput,
+} from "@/lib/maintenance/validation";
 import { hasPermission } from "@/lib/permission-policy";
 
 function assertFresh(actual: Date, expected: string) {
@@ -49,21 +52,19 @@ export async function getManagedMaintenanceServices(actorId: string) {
       oneTimeAvailable: row.oneTimeAvailable,
       periodicAvailable: row.periodicAvailable,
       oneTimePriceCents: row.oneTimePriceCents?.toString() ?? null,
+      oneTimePriceUnit: row.oneTimePriceUnit,
+      oneTimePriceUnitEn: row.oneTimePriceUnitEn,
       periodicPriceCents: row.periodicPriceCents?.toString() ?? null,
+      periodicPriceUnit: row.periodicPriceUnit,
+      periodicPriceUnitEn: row.periodicPriceUnitEn,
       updatedAt: row.updatedAt.toISOString(),
     })),
   };
 }
 
-export async function updateMaintenanceService(input: {
+export async function updateMaintenanceService(input: RawMaintenanceServiceInput & {
   actorId: string;
   expectedUpdatedAt: string;
-  code: unknown;
-  isActive: boolean;
-  oneTimeAvailable: boolean;
-  periodicAvailable: boolean;
-  oneTimePrice: string;
-  periodicPrice: string;
 }) {
   const result = validateMaintenanceServiceInput(input);
   if (!result.success) {
@@ -86,7 +87,11 @@ export async function updateMaintenanceService(input: {
         oneTimeAvailable: result.data.oneTimeAvailable,
         periodicAvailable: result.data.periodicAvailable,
         oneTimePriceCents: result.data.oneTimePriceCents,
+        oneTimePriceUnit: result.data.oneTimePriceUnit,
+        oneTimePriceUnitEn: result.data.oneTimePriceUnitEn,
         periodicPriceCents: result.data.periodicPriceCents,
+        periodicPriceUnit: result.data.periodicPriceUnit,
+        periodicPriceUnitEn: result.data.periodicPriceUnitEn,
         updatedAt,
       })
       .where(eq(maintenanceService.code, result.data.code))

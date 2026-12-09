@@ -1,6 +1,7 @@
 import {
   isMaintenancePriceableServiceCode,
   isMaintenanceServiceCode,
+  MAINTENANCE_PRICE_UNIT_MAX_LENGTH,
   type MaintenanceServiceInput,
 } from "@/lib/maintenance/model";
 
@@ -15,7 +16,11 @@ export type RawMaintenanceServiceInput = {
   oneTimeAvailable: boolean;
   periodicAvailable: boolean;
   oneTimePrice: string;
+  oneTimePriceUnit: string;
+  oneTimePriceUnitEn: string;
   periodicPrice: string;
+  periodicPriceUnit: string;
+  periodicPriceUnitEn: string;
 };
 
 export type MaintenanceValidationResult =
@@ -57,6 +62,21 @@ function validatePrice(
   return cents;
 }
 
+function validatePriceUnit(
+  amount: bigint | null,
+  rawValue: string,
+  field: "oneTimePriceUnit" | "periodicPriceUnit" | "oneTimePriceUnitEn" | "periodicPriceUnitEn",
+  errors: Record<string, MaintenanceFieldErrorCode>,
+) {
+  if (amount === null) return null;
+  const unit = rawValue.trim();
+  if (unit.length > MAINTENANCE_PRICE_UNIT_MAX_LENGTH || /[\p{Cc}\p{Zl}\p{Zp}]/u.test(unit)) {
+    errors[field] = "INVALID";
+    return null;
+  }
+  return unit || null;
+}
+
 export function euroCentsToInput(value: string | null) {
   if (value === null) return "";
   const cents = BigInt(value);
@@ -93,6 +113,20 @@ export function validateMaintenanceServiceInput(
       )
     : null;
 
+  const oneTimePriceUnit = validatePriceUnit(
+    oneTimePriceCents, input.oneTimePriceUnit, "oneTimePriceUnit", fieldErrors,
+  );
+  const periodicPriceUnit = validatePriceUnit(
+    periodicPriceCents, input.periodicPriceUnit, "periodicPriceUnit", fieldErrors,
+  );
+
+  const oneTimePriceUnitEn = validatePriceUnit(
+    oneTimePriceCents, input.oneTimePriceUnitEn, "oneTimePriceUnitEn", fieldErrors,
+  );
+  const periodicPriceUnitEn = validatePriceUnit(
+    periodicPriceCents, input.periodicPriceUnitEn, "periodicPriceUnitEn", fieldErrors,
+  );
+
   if (Object.keys(fieldErrors).length) {
     return { success: false, fieldErrors };
   }
@@ -105,7 +139,11 @@ export function validateMaintenanceServiceInput(
       oneTimeAvailable: input.oneTimeAvailable,
       periodicAvailable: input.periodicAvailable,
       oneTimePriceCents,
+      oneTimePriceUnit,
+      oneTimePriceUnitEn,
       periodicPriceCents,
+      periodicPriceUnit,
+      periodicPriceUnitEn,
     },
   };
 }

@@ -26,7 +26,11 @@ function createDraft(
   return {
     ...details,
     oneTimePrice: euroCentsToInput(oneTimePriceCents),
+    oneTimePriceUnit: service.oneTimePriceUnit ?? "",
+    oneTimePriceUnitEn: service.oneTimePriceUnitEn ?? "",
     periodicPrice: euroCentsToInput(periodicPriceCents),
+    periodicPriceUnit: service.periodicPriceUnit ?? "",
+    periodicPriceUnitEn: service.periodicPriceUnitEn ?? "",
   };
 }
 
@@ -73,10 +77,10 @@ export function MaintenanceServiceEditor({
       ...current,
       [field]: value,
       ...(field === "oneTimeAvailable" && !value
-        ? { oneTimePrice: "" }
+        ? { oneTimePrice: "", oneTimePriceUnit: "", oneTimePriceUnitEn: "" }
         : {}),
       ...(field === "periodicAvailable" && !value
-        ? { periodicPrice: "" }
+        ? { periodicPrice: "", periodicPriceUnit: "", periodicPriceUnitEn: "" }
         : {}),
     }));
   };
@@ -85,6 +89,10 @@ export function MaintenanceServiceEditor({
     const code = saveResult.fieldErrors?.[key];
     if (!code) return null;
     if (key === "frequency") return labels.validation.frequency;
+    if (key === "oneTimePriceUnit" || key === "periodicPriceUnit" ||
+        key === "oneTimePriceUnitEn" || key === "periodicPriceUnitEn") {
+      return labels.validation.priceUnit;
+    }
     return code === "REQUIRED"
       ? labels.validation.required
       : labels.validation.invalid;

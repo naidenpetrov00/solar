@@ -12,13 +12,20 @@ export const maintenancePriceableServiceCodes = [
 export type MaintenanceServiceCode =
   (typeof maintenanceServiceCodes)[number];
 
+// Keep in sync with the maintenance service price unit checks.
+export const MAINTENANCE_PRICE_UNIT_MAX_LENGTH = 60;
+
 export type MaintenanceServiceInput = {
   code: MaintenanceServiceCode;
   isActive: boolean;
   oneTimeAvailable: boolean;
   periodicAvailable: boolean;
   oneTimePriceCents: bigint | null;
+  oneTimePriceUnit: string | null;
+  oneTimePriceUnitEn: string | null;
   periodicPriceCents: bigint | null;
+  periodicPriceUnit: string | null;
+  periodicPriceUnitEn: string | null;
 };
 
 export type ManagedMaintenanceService = Omit<
@@ -38,6 +45,8 @@ export type ManagedMaintenanceServices = {
 export type PublicMaintenanceFrequency = {
   available: boolean;
   amountCents: string | null;
+  priceUnit: string | null;
+  priceUnitEn: string | null;
 };
 
 export type PublicMaintenanceService = {

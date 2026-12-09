@@ -4,6 +4,7 @@
       "title": "Yönetim paneli",
       "description": "Sitenin yönetim araçları için merkezi çalışma alanı.",
       "navigation": {
+        "toggle": "Bölümleri göster",
         "overview": "Genel bakış",
       "catalog": "Katalog",
       "promotions": "Promosyonlar",

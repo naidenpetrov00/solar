@@ -29,6 +29,22 @@
             "label": "Tek seferlik fiyat",
             "help": "En fazla iki ondalık basamaklı pozitif bir tutar girin. Virgül ve nokta ayırıcıları kabul edilir."
           },
+          "oneTimePriceUnit": {
+            "label": "Birim (BG) — tek seferlik",
+            "help": "İsteğe bağlıdır. Bulgarca sayfada gösterilir; örneğin “на декар”."
+          },
+          "oneTimePriceUnitEn": {
+            "label": "Birim (EN) — tek seferlik",
+            "help": "İsteğe bağlıdır. İngilizce, Türkçe ve Ukraynaca sayfalarda gösterilir; örneğin “per decare”."
+          },
+          "periodicPriceUnit": {
+            "label": "Birim (BG) — periyodik",
+            "help": "İsteğe bağlıdır. Bulgarca sayfada gösterilir; örneğin “на декар”."
+          },
+          "periodicPriceUnitEn": {
+            "label": "Birim (EN) — periyodik",
+            "help": "İsteğe bağlıdır. İngilizce, Türkçe ve Ukraynaca sayfalarda gösterilir; örneğin “per decare”."
+          },
           "periodicPrice": {
             "label": "Periyodik fiyat",
             "help": "En fazla iki ondalık basamaklı pozitif bir tutar girin. Virgül ve nokta ayırıcıları kabul edilir."
@@ -46,6 +62,7 @@
         "validation": {
           "invalid": "Değer geçersiz.",
           "required": "Etkin sıklık için bir fiyat girin.",
+          "priceUnit": "Birimi tek satırda ve en fazla 60 karakterle girin.",
           "frequency": "Etkin bir hizmet en az bir sıklık seçeneği sunmalıdır."
         },
         "results": {
@@ -84,6 +101,7 @@
             "title": "Teknik değerlendirme ve bakım",
             "description": "Sistemde belirlenen ihtiyaçlara göre durum değerlendirmesi ve ardından teknik çalışma.",
             "imageAlt": "Bir odada bulunan inverter, bataryalar ve elektrik panosu",
+            "paidTitle": "Sonraki ücretli bakım",
             "assessmentTitle": "Ücretsiz ilk teknik değerlendirme",
             "assessmentDescription": "İlk değerlendirme ücretsizdir. Gerekirse yerinde ziyaret ayrıca planlanır.",
             "cta": "Teknik bakım talebi gönderin"
@@ -100,7 +118,6 @@
         "oneTime": "Tek seferlik hizmet",
         "periodic": "Periyodik bakım",
         "from": "{{amount}} tutarından başlayan",
-        "fromPerPanel": "panel başına {{amount}} tutarından başlayan",
         "afterInspection": "İnceleme sonrası fiyat"
       },
       "process": {

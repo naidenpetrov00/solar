@@ -14,6 +14,10 @@ export type MaintenanceLabels = {
     periodicAvailable: { label: string; help: string };
     oneTimePrice: { label: string; help: string };
     periodicPrice: { label: string; help: string };
+    oneTimePriceUnit: { label: string; help: string };
+    oneTimePriceUnitEn: { label: string; help: string };
+    periodicPriceUnit: { label: string; help: string };
+    periodicPriceUnitEn: { label: string; help: string };
   };
   states: { active: string; hidden: string };
   actions: {
@@ -25,6 +29,7 @@ export type MaintenanceLabels = {
     invalid: string;
     required: string;
     frequency: string;
+    priceUnit: string;
   };
   results: Record<MaintenanceActionCode, string>;
 };

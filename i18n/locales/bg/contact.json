@@ -1,4 +1,5 @@
 {
+  "formJump": "Към формата",
   "title": "Контакти",
   "departments": { "sales": "Продажби", "installations": "Монтажи" },
   "form": {

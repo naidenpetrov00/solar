@@ -23,7 +23,7 @@
 
 .business-audience-hero-copy h1 {
   max-width: 13ch;
-  font-size: clamp(3rem, 10vw, 5rem);
+  font-size: clamp(2.65rem, 9vw, 5rem);
 }
 
 .business-audience-hero-copy p {
@@ -263,7 +263,7 @@
 
 @media (min-width: 64rem) {
   .business-audience-hero {
-    grid-template-columns: minmax(32rem, 6fr) minmax(0, 7fr);
+    grid-template-columns: minmax(32rem, 7fr) minmax(0, 6fr);
   }
 
   .business-audience-hero-copy {

@@ -25,6 +25,7 @@
   },
   "accessibility": {
     "skipToContent": "Skip to main content",
+    "backToTop": "Back to top",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mainNavigation": "Main navigation",
@@ -244,6 +245,7 @@
       "description": "Panel cleaning, grounds care and technical maintenance for homes, business properties and solar parks."
     },
     "shop": {
+      "mobileDescription": "Explore products for your solar project.",
       "title": "Catalog",
       "description": "Browse published product categories and find a suitable solution for your project.",
       "categories": "Categories",

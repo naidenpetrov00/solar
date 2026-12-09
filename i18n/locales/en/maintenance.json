@@ -29,6 +29,22 @@
             "label": "One-time price",
             "help": "Enter a positive amount with at most two decimal places. Comma and dot separators are accepted."
           },
+          "oneTimePriceUnit": {
+            "label": "Unit (BG) — one-time",
+            "help": "Optional. Shown on the Bulgarian page, for example “на декар”."
+          },
+          "oneTimePriceUnitEn": {
+            "label": "Unit (EN) — one-time",
+            "help": "Optional. Shown on the English, Turkish and Ukrainian pages, for example “per decare”."
+          },
+          "periodicPriceUnit": {
+            "label": "Unit (BG) — periodic",
+            "help": "Optional. Shown on the Bulgarian page, for example “на декар”."
+          },
+          "periodicPriceUnitEn": {
+            "label": "Unit (EN) — periodic",
+            "help": "Optional. Shown on the English, Turkish and Ukrainian pages, for example “per decare”."
+          },
           "periodicPrice": {
             "label": "Periodic price",
             "help": "Enter a positive amount with at most two decimal places. Comma and dot separators are accepted."
@@ -46,6 +62,7 @@
         "validation": {
           "invalid": "The value is invalid.",
           "required": "Enter a price for the enabled frequency.",
+          "priceUnit": "Enter a unit on one line, up to 60 characters.",
           "frequency": "An active service must offer at least one frequency."
         },
         "results": {
@@ -84,6 +101,7 @@
             "title": "Technical assessment and maintenance",
             "description": "A condition assessment followed by technical work based on the needs identified for the system.",
             "imageAlt": "Inverter, batteries and electrical panel inside a room",
+            "paidTitle": "Follow-up paid maintenance",
             "assessmentTitle": "Free initial technical assessment",
             "assessmentDescription": "The initial assessment is free. If needed, a site visit is arranged separately.",
             "cta": "Enquire about technical maintenance"
@@ -100,7 +118,6 @@
         "oneTime": "One-time service",
         "periodic": "Periodic care",
         "from": "from {{amount}}",
-        "fromPerPanel": "from {{amount}} per panel",
         "afterInspection": "Price after inspection"
       },
       "process": {

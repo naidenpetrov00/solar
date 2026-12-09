@@ -31,9 +31,10 @@ function actionLocale(data: FormData) {
     : null;
 }
 
-function revalidateMaintenanceDashboard() {
+function revalidateMaintenancePages() {
   for (const locale of supportedLocales) {
     revalidatePath(localizedPath(locale, dashboardMaintenanceRouteSlug));
+    revalidatePath(localizedPath(locale, "maintenance"));
   }
 }
 
@@ -76,7 +77,11 @@ export async function saveMaintenanceServiceAction(
     oneTimeAvailable: booleanValue(data, "oneTimeAvailable"),
     periodicAvailable: booleanValue(data, "periodicAvailable"),
     oneTimePrice: stringValue(data, "oneTimePrice"),
+    oneTimePriceUnit: stringValue(data, "oneTimePriceUnit"),
+    oneTimePriceUnitEn: stringValue(data, "oneTimePriceUnitEn"),
     periodicPrice: stringValue(data, "periodicPrice"),
+    periodicPriceUnit: stringValue(data, "periodicPriceUnit"),
+    periodicPriceUnitEn: stringValue(data, "periodicPriceUnitEn"),
   };
   const validation = validateMaintenanceServiceInput(input);
 
@@ -99,7 +104,7 @@ export async function saveMaintenanceServiceAction(
       expectedUpdatedAt,
       ...input,
     });
-    revalidateMaintenanceDashboard();
+    revalidateMaintenancePages();
     return { status: "success", code: "SAVED", ...saved };
   } catch (error) {
     return actionError(error);

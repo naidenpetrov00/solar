@@ -25,6 +25,7 @@
   },
   "accessibility": {
     "skipToContent": "Ana içeriğe geç",
+    "backToTop": "Sayfanın başına dön",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
     "mainNavigation": "Ana navigasyon",
@@ -244,6 +245,7 @@
       "description": "Konutlar, ticari mülkler ve güneş enerjisi santralleri için panel temizliği, arazi bakımı ve teknik bakım."
     },
     "shop": {
+      "mobileDescription": "Güneş enerjisi projeniz için ürünleri inceleyin.",
       "title": "Katalog",
       "description": "Yayımlanmış ürün kategorilerini inceleyin ve projeniz için uygun bir çözüm bulun.",
       "categories": "Kategoriler",

@@ -1,3 +1,4 @@
+import { ButtonLink } from "@/components/button";
 import { getT } from "@/i18n.server";
 import { getContactFormConfig } from "@/lib/contact/config";
 import { listPublicContacts } from "@/lib/public-contacts/repository";
@@ -45,10 +46,12 @@ export default async function ContactPage({ params, searchParams }: {
   // The same link identifies the same draft even when a service is deactivated.
   const intentKey = contactDraftIntentKey(readContactInquiryIntent(paramsForIntent, maintenanceServiceCodes));
   const { t } = translations;
+  const formConfig = getContactFormConfig();
 
   return (
     <main id="main-content" className={styles.page}>
       <h1 className={styles.title}>{t("title")}</h1>
+      {formConfig && <ButtonLink className={styles.formJump} href="#inquiry-form" variant="secondary">{t("formJump")}</ButtonLink>}
       <div className={styles.layout}>
         {contacts.length > 0 && (
           <div className={styles.contactColumn}>
@@ -81,7 +84,7 @@ export default async function ContactPage({ params, searchParams }: {
           </div>
         )}
         <ContactForm key={`${locale}:${intentKey}`} intent={intent} intentKey={intentKey} activeServices={activeServices}
-          locale={locale} privacyHref={localizedPath(locale, "privacy")} siteKey={getContactFormConfig()?.siteKey ?? null}
+          locale={locale} privacyHref={localizedPath(locale, "privacy")} siteKey={formConfig?.siteKey ?? null}
           labels={contactLabels(t)} />
       </div>
     </main>

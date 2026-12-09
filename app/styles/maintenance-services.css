@@ -118,13 +118,20 @@
   gap: 0.25rem;
 }
 
+.dashboard-maintenance-price-group {
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+}
+
+.dashboard-maintenance-price-group + .dashboard-maintenance-price-group {
+  margin-top: 0.75rem;
+}
+
 .dashboard-maintenance-price-field {
   display: grid;
   gap: 0.5rem;
-}
-
-.dashboard-maintenance-price-field + .dashboard-maintenance-price-field {
-  margin-top: 0.75rem;
+  min-width: 0;
 }
 
 .dashboard-maintenance-price-fields input {
@@ -201,6 +208,11 @@
 }
 
 @media (min-width: 48rem) {
+  .dashboard-maintenance-price-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
   .dashboard-maintenance-toggles {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }

@@ -1,4 +1,5 @@
 {
+  "formJump": "Go to form",
   "title": "Contact",
   "departments": { "sales": "Sales", "installations": "Installations" },
   "form": {
