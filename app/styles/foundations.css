@@ -20,3 +20,132 @@ html {
   background: #fcd34d;
   color: #11130f;
 }
+
+.ui-button.site-scroll-top {
+  --scroll-progress: 0;
+  --scroll-top-ink: #171b18;
+  position: fixed;
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+  right: max(1rem, calc(env(safe-area-inset-right) + 0.5rem));
+  z-index: 35;
+  width: 3rem;
+  height: 3rem;
+  gap: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--scroll-top-ink);
+  color: var(--accent);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 24%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    visibility 160ms;
+}
+
+.site-scroll-top[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 240ms ease-out,
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ui-button.site-scroll-top:hover {
+  background: var(--scroll-top-ink);
+  color: var(--accent-hover);
+}
+
+.ui-button.site-scroll-top:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.site-scroll-top-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.site-scroll-top-track,
+.site-scroll-top-progress {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.site-scroll-top-track { opacity: 0.3; }
+
+.site-scroll-top-progress {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--scroll-progress));
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.site-scroll-top-marker {
+  fill: currentColor;
+  transform: rotate(calc(var(--scroll-progress) * 1turn));
+  transform-origin: center;
+}
+
+.site-scroll-top-rays,
+.site-scroll-top-arrow {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site-scroll-top-rays { stroke-width: 1; }
+
+.site-scroll-top-arrow {
+  stroke-width: 1.8;
+  transition: transform 180ms ease-out;
+}
+
+.site-scroll-top:is(:hover, :focus-visible) .site-scroll-top-arrow {
+  transform: translateY(-2px);
+}
+
+.site-scroll-top-label {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  width: max-content;
+  max-width: min(13rem, 55vw);
+  padding: 0.45rem 0.65rem;
+  border-radius: 4px;
+  background: var(--scroll-top-ink);
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-scroll-top:focus-visible .site-scroll-top-label {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .site-scroll-top:hover .site-scroll-top-label {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button.site-scroll-top,
+  .site-scroll-top-arrow {
+    transform: none;
+    transition: none;
+  }
+
+  .site-scroll-top:is(:hover, :focus-visible) .site-scroll-top-arrow { transform: none; }
+  .site-scroll-top-marker { display: none; }
+}
+
+@media (forced-colors: active) {
+  .ui-button.site-scroll-top { border: 1px solid ButtonText; }
+  .site-scroll-top-label { border: 1px solid CanvasText; }
+}
