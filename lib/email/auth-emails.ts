@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getT } from "@/i18n.server";
-import type { EmailMessage } from "@/lib/email/delivery";
+import type { EmailMessage, EmailTransport } from "@/lib/email/delivery";
 import { resolveAuthEmailLocale } from "@/lib/email/auth-email-locale";
 import { createEmailTransport } from "@/lib/email/transport";
 import {
@@ -19,7 +19,7 @@ export class EmailDeliveryError extends Error {
   }
 }
 
-const emailTransport = createEmailTransport();
+let emailTransport: EmailTransport | undefined;
 const applicationUrl = requireServerEnvironmentVariable("BETTER_AUTH_URL");
 
 async function buildAuthEmail(
@@ -70,8 +70,9 @@ async function deliverAuthEmail(
   throwOnFailure = false,
 ) {
   try {
+    const transport = (emailTransport ??= createEmailTransport());
     const message = await buildAuthEmail(purpose, url);
-    const delivery = await emailTransport.send({ recipient, ...message });
+    const delivery = await transport.send({ recipient, ...message });
 
     if (delivery.status === "sent") {
       return true;
@@ -83,7 +84,7 @@ async function deliverAuthEmail(
   console.error({
     event: "email_delivery_failed",
     purpose,
-    transport: emailTransport.kind,
+    transport: emailTransport?.kind,
   });
 
   if (throwOnFailure) {
