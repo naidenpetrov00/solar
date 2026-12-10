@@ -169,7 +169,7 @@ npm run db:generate
 The authorization model has three roles:
 
 - `customer` is the default public account and has no administration access.
-- `administrator` can access the future dashboard and manage customer accounts only.
+- `administrator` can access the permitted dashboard tools and manage customer accounts, without owner-only administrator management.
 - `admin` is the single owner account and is the only role that can create or manage administrators.
 
 Public email/password and social registration always create `customer` accounts. Browser-controlled payloads cannot select `administrator` or `admin`. The generic Better Auth Admin endpoints remain owner-only because their operation permissions are not target-aware; future administrator workflows must use the centralized application authorization helpers.
@@ -217,6 +217,20 @@ Prices are stored as EUR integer minor units. Administrator input may be VAT-inc
 Normal catalog management uses draft, published, and archived lifecycle states and exposes no hard-delete command. Foreign keys protect referenced data, while reviewed migrations and deliberate maintenance may delete records in dependency-safe order. Category cycles beyond direct self-parenting are prevented by the transactional catalog management service rather than database triggers.
 
 Both `administrator` and `admin` roles have `catalog:view` and `catalog:manage`; customers have neither. There is no separate publishing role in this milestone.
+
+## Maintenance service administration
+
+Maintenance administration uses exactly three fixed service codes: `panel-cleaning`, `grounds-care`, and `technical-maintenance`. Administrators manage visibility, one-time and periodic availability, and EUR prices for panel cleaning and grounds care. Each frequency has an optional unit that appears after the formatted amount and is shared across locales. Amounts are stored as positive integer euro cents. Technical maintenance uses localized price-after-inspection copy.
+
+Both `administrator` and `admin` roles have `maintenance:view` and `maintenance:manage`. The dashboard route is `/dashboard/services/maintenance`. Public maintenance components use the typed read boundary in `lib/maintenance/public.ts`. That read provides active services in canonical order with `available`, an exact decimal-string `amountCents`, and the optional administrator-entered `priceUnit` for each frequency.
+
+The fixed records are not created by ordinary reads or dashboard mutations. After the maintenance schema migration has been reviewed and applied, initialize missing records with:
+
+```powershell
+npm run maintenance:bootstrap
+```
+
+The command requires `DATABASE_URL` and is idempotent. It creates only missing fixed records as inactive services with both frequencies disabled and both price amounts null. It does not overwrite existing administration or seed example prices.
 
 ## Persistent order domain
 
@@ -291,6 +305,30 @@ For local development, use a dedicated non-production S3-compatible bucket or a 
 
 Migration order is: review and apply the committed database migration, configure bucket read policy/CORS/lifecycle, deploy server-only credentials, and then deploy the application. Never commit credentials. For a future S3-compatible provider, copy `catalog/assets/*` with identical keys and change the endpoint, region, bucket, public base, and credentials. Pending uploads should be allowed to expire before cutover. A non-S3 provider requires a new adapter behind the same narrow boundary; catalog schema, editor, and public presentation remain unchanged.
 
+### Private project photos
+
+Projects reuse the configured S3 bucket and server credentials. Extend the application credential with `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` on `projects/private/*`, and retain those actions on `catalog/pending/*` for upload and copy. Object HEAD uses `s3:GetObject`. Keep the anonymous read policy scoped to `catalog/assets/*`. Both `catalog/pending/projects/*` and `projects/private/*` must deny anonymous reads, and the application credential needs neither bucket listing nor policy administration. Browser CORS still needs only the configured admin origins for signed POSTs.
+
+The browser receives a signed POST for one temporary key, valid for up to 10 minutes. An upload reservation expires after 24 hours. Successful finalization attempts to delete the temporary object immediately. Later project media actions clean a limited batch of expired reservations and retry failed deletions of private originals and thumbnails. Keep the existing two-day bucket lifecycle on `catalog/pending/` as the fallback for temporary objects, including interrupted requests and replays of a still-valid POST. The lifecycle prefix excludes `projects/private/`. If a final copy succeeded before a failed database write, its private objects are removed by application cleanup when the reservation expires. Include `projects/private/*` in backups or storage cutovers alongside the catalog assets.
+
+The editor loads a stored WebP thumbnail from the same-origin `/api/dashboard/projects/<projectId>/photos/<photoId>` route. Each request requires a valid session, the current `projects:view` permission, and a ready photo attached to that project. The route serves the thumbnail with `Cache-Control: private, no-store`. The original and thumbnail stay private at every project status, and 4A exposes no public photo route.
+
+### Private inquiry attachments and intake
+
+Inquiry files reuse the S3 bucket and application credential. Grant `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` for `catalog/pending/inquiries/*` and `inquiries/private/*`. Keep anonymous reads scoped to `catalog/assets/*` and the existing two-day lifecycle scoped to `catalog/pending/*`. Back up `inquiries/private/*` with the database. The admin download route streams the committed object with `Cache-Control: private, no-store` after checking the current session, permission, and attachment ownership.
+
+The public Contact page calls the server-only 5A intake through guarded JSON routes. It keeps one random `submissionKey` per attempt, even without files. Repeating a reservation with the same key and ordered descriptors renews the signed POSTs for up to 10 minutes within the 24-hour reservation. The browser uploads only the outstanding files and keeps the successful ones. Changing the list after reservation or receiving a definitive expiry creates a new key and requires re-uploading the current list. An uncertain submission is retried first with the original key, fields and ordered attachment IDs, and a fresh Turnstile token. A confirmed duplicate returns the original inquiry ID, including after its files leave the pending prefix.
+
+### Public Contact configuration
+
+Administrators manage public contact details in the dashboard. The contact blocks are independent of whether the form accepts submissions and of the internal inquiry email recipients.
+
+For submissions, configure a managed Turnstile widget for the deployment hostname and set `CONTACT_TURNSTILE_SITE_KEY`, `CONTACT_TURNSTILE_SECRET_KEY`, and a separate high-entropy `CONTACT_RATE_LIMIT_SECRET` of at least 32 bytes. `PUBLIC_SITE_URL` is the default accepted origin. Add exact preview or development origins to `CONTACT_ALLOWED_ORIGINS` and authorize their hostnames in the widget. With a Content Security Policy, allow `challenges.cloudflare.com` in `script-src` and `frame-src`. The Turnstile secret, rate-limit key, signed upload fields and inquiry details stay out of request logs.
+
+Vercel uses `x-vercel-forwarded-for` for the rate-limit address. In self-hosted production, configure `CONTACT_CLIENT_IP_HEADER` and allow only the trusted reverse proxy to reach Next.js. The proxy must overwrite this header with the client address. Loopback development can run without a proxy. Allow the exact Contact origin to perform signed browser `POST` requests in the S3 bucket CORS policy. Both object prefixes stay private.
+
+Set `CONTACT_FORM_ENABLED=true` only after applying the limiter migration, configuring the inquiry dispatcher, and verifying in the target runtime that the packaged PDF child process is killed at the deadline even during page parsing. The protected dispatcher also removes expired limit counters while contact submissions are enabled.
+
 ## Database backup expectation
 
 The named Docker volume provides persistence, not a backup. Create and verify a backup before destructive resets, PostgreSQL upgrades, or risky migrations. The following PowerShell commands create a custom-format backup without exposing the password on the command line:
@@ -340,6 +378,20 @@ curl --fail --silent --show-error --request POST \
 The endpoint returns `204` after a safely handled batch, including when there is no work, `401` for invalid credentials, and a bodyless `500` for a batch-level infrastructure failure. Cron monitoring should alert on non-2xx responses. Keep the secret in the scheduler's secret store rather than the crontab command itself.
 
 `after()` may accelerate delivery after an order mutation, but the one-minute scheduler is the recovery mechanism and source of operational reliability. Self-hosted Next.js processes must use graceful shutdown so in-flight requests receive time to finish; draining does not replace the scheduler or the outbox lease recovery.
+
+## Inquiry notification and cleanup dispatcher
+
+Configure `INQUIRY_NOTIFICATION_RECIPIENT_1` and `INQUIRY_NOTIFICATION_RECIPIENT_2` with two distinct addresses for operators with panel access. The dispatcher uses the existing SMTP and `PUBLIC_SITE_URL` configuration. When recipient configuration is missing or invalid, notification jobs stay pending. SMTP delivery is at-least-once because a process may stop after SMTP acceptance and before recording delivery. Each successfully recorded inquiry creates one job per recipient slot.
+
+Set a separate high-entropy `INQUIRY_DISPATCH_SECRET` of at least 32 bytes. Configure the production scheduler to call this endpoint once per minute over HTTPS to process due mail and expired upload reservations:
+
+```sh
+curl --fail --silent --show-error --request POST \
+  --header "Authorization: Bearer $INQUIRY_DISPATCH_SECRET" \
+  "https://your-production-origin.example/api/internal/inquiries/dispatch"
+```
+
+Monitor non-2xx responses and the `inquiry_notification_recipients_unconfigured`, `inquiry_notification_failed`, and `inquiry_upload_cleanup_retry` log events. Expired reservations stay eligible for cleanup until object deletion succeeds.
 
 ## Browser push dispatcher
 

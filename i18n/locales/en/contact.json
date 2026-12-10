@@ -1,0 +1,58 @@
+{
+  "formJump": "Go to form",
+  "title": "Contact",
+  "departments": { "sales": "Sales", "installations": "Installations" },
+  "form": {
+    "title": "Send an inquiry",
+    "submit": "Send inquiry",
+    "retry": "Check submission",
+    "pending": "Your submission has not been confirmed yet. Check the submission to get the result for the same inquiry.",
+    "successTitle": "Inquiry received",
+    "success": "Thank you for getting in touch.",
+    "disabled": "The contact form is temporarily unavailable.",
+    "contactHint": "Enter at least one way to reach you — a phone number or an email address.",
+    "chooseTopic": "Choose a topic",
+    "chooseOption": "No preference",
+    "privacy": "Privacy policy"
+  },
+  "fields": {
+    "name": "Name", "phone": "Phone", "email": "Email", "message": "Description", "topic": "Topic",
+    "audience": "Who the project is for", "project": "Business project type", "maintenanceService": "Maintenance service",
+    "orderNumber": "Order number (optional)"
+  },
+  "topics": {
+    "installation": "Installation", "autonomous-power": "Off-grid power", "maintenance": "Maintenance",
+    "equipment": "Equipment and purchases", "order-question": "Order question", "other": "Other"
+  },
+  "audiences": { "home": "For homes", "business": "For businesses" },
+  "projects": { "business-property": "Commercial property", "investor-park": "Investor solar park" },
+  "services": { "panel-cleaning": "Panel cleaning", "grounds-care": "Grounds maintenance", "technical-maintenance": "Technical maintenance" },
+  "files": {
+    "title": "Attachments",
+    "hint": "Up to 5 JPEG, PNG, WebP or PDF files, up to 10 MiB each.",
+    "choose": "Choose files", "remove": "Remove", "selected": "Ready to upload", "uploaded": "Uploaded",
+    "reupload": "Needs to be uploaded again", "reselect": "Select the file again"
+  },
+  "stages": { "checking": "Checking…", "uploading": "Uploading files…", "sending": "Sending inquiry…" },
+  "errors": {
+    "invalid": "Check the information you entered and try again.",
+    "unavailable": "Submission is temporarily unavailable. Try again in a moment.",
+    "challenge": "The security check did not finish. Try again.",
+    "rateLimited": "There have been too many attempts. Wait a little and try again.",
+    "expired": "The upload expired. Your form details are saved. Upload the files again on your next attempt.",
+    "conflict": "This attempt does not match your current file list. Change the list and try again.",
+    "storage": "There was a problem checking the files. Try again.",
+    "attachmentInvalid": "The file is missing, damaged or unreadable. Upload it again or replace it.",
+    "fileSize": "Choose a non-empty file up to 10 MiB.",
+    "fileType": "Choose a JPEG, PNG, WebP or PDF file.",
+    "fileCount": "You can attach up to 5 files.",
+    "fileMissing": "Select this file again or remove it from the inquiry.",
+    "uploadFailed": "The upload did not finish. Try again.",
+    "unknownDelivery": "We did not receive confirmation. Check the submission for the same inquiry.",
+    "name": "Enter your name.", "topic": "Choose a topic.", "message": "Enter a description.",
+    "phone": "Enter a valid phone number.", "email": "Enter a valid email address.", "contact": "Enter a phone number, an email address, or both.",
+    "selection": "Check the option selected for this topic.",
+    "maintenanceService": "This service is no longer available to select. Choose another service or send a general inquiry.",
+    "orderNumber": "Check the order number. You can leave this field blank."
+  }
+}

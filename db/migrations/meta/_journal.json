@@ -127,6 +127,62 @@
       "when": 1794226331684,
       "tag": "0017_add-browser-push-notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795520271256,
+      "tag": "0018_add-maintenance-service-pricing",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795533072347,
+      "tag": "0019_replace-maintenance-price-labels",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796654288714,
+      "tag": "0020_add-managed-projects",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796737652629,
+      "tag": "0021_add-contact-inquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796740816363,
+      "tag": "0022_add-contact-form-rate-limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796742865309,
+      "tag": "0023_add-public-contacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796825171369,
+      "tag": "0024_add-maintenance-price-units",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796826779611,
+      "tag": "0025_add-maintenance-english-price-units",
+      "breakpoints": true
     }
   ]
 }

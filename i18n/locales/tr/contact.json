@@ -1,0 +1,58 @@
+{
+  "formJump": "Forma git",
+  "title": "İletişim",
+  "departments": { "sales": "Satış", "installations": "Kurulum" },
+  "form": {
+    "title": "Talep gönderin",
+    "submit": "Talebi gönder",
+    "retry": "Gönderimi kontrol et",
+    "pending": "Gönderiminiz henüz onaylanmadı. Aynı talebin sonucunu öğrenmek için gönderimi kontrol edin.",
+    "successTitle": "Talebiniz alındı",
+    "success": "Bizimle iletişime geçtiğiniz için teşekkür ederiz.",
+    "disabled": "İletişim formu geçici olarak kullanılamıyor.",
+    "contactHint": "Size ulaşabilmemiz için telefon numaranızı veya e-posta adresinizi girin.",
+    "chooseTopic": "Konu seçin",
+    "chooseOption": "Tercih yok",
+    "privacy": "Gizlilik politikası"
+  },
+  "fields": {
+    "name": "Ad", "phone": "Telefon", "email": "E-posta", "message": "Açıklama", "topic": "Konu",
+    "audience": "Proje kimin için", "project": "Ticari proje türü", "maintenanceService": "Bakım hizmeti",
+    "orderNumber": "Sipariş numarası (isteğe bağlı)"
+  },
+  "topics": {
+    "installation": "Kurulum", "autonomous-power": "Şebekeden bağımsız elektrik", "maintenance": "Bakım",
+    "equipment": "Ekipman ve satın alma", "order-question": "Siparişle ilgili soru", "other": "Diğer"
+  },
+  "audiences": { "home": "Evler için", "business": "İşletmeler için" },
+  "projects": { "business-property": "Ticari mülk", "investor-park": "Yatırım amaçlı güneş enerjisi santrali" },
+  "services": { "panel-cleaning": "Panel temizliği", "grounds-care": "Saha bakımı", "technical-maintenance": "Teknik bakım" },
+  "files": {
+    "title": "Ekler",
+    "hint": "Her biri en fazla 10 MiB olan 5 JPEG, PNG, WebP veya PDF dosyası ekleyebilirsiniz.",
+    "choose": "Dosya seç", "remove": "Kaldır", "selected": "Yüklemeye hazır", "uploaded": "Yüklendi",
+    "reupload": "Yeniden yüklenmeli", "reselect": "Dosyayı yeniden seçin"
+  },
+  "stages": { "checking": "Kontrol ediliyor…", "uploading": "Dosyalar yükleniyor…", "sending": "Talep gönderiliyor…" },
+  "errors": {
+    "invalid": "Girdiğiniz bilgileri kontrol edip tekrar deneyin.",
+    "unavailable": "Gönderim geçici olarak kullanılamıyor. Biraz sonra tekrar deneyin.",
+    "challenge": "Güvenlik kontrolü tamamlanamadı. Tekrar deneyin.",
+    "rateLimited": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+    "expired": "Yükleme süresi doldu. Form bilgileriniz kaydedildi. Sonraki denemede dosyaları yeniden yükleyin.",
+    "conflict": "Bu deneme mevcut dosya listenizle eşleşmiyor. Listeyi değiştirip tekrar deneyin.",
+    "storage": "Dosyalar kontrol edilirken bir sorun oluştu. Tekrar deneyin.",
+    "attachmentInvalid": "Dosya eksik, bozuk veya okunamıyor. Yeniden yükleyin ya da başka bir dosya seçin.",
+    "fileSize": "Boyutu en fazla 10 MiB olan, boş olmayan bir dosya seçin.",
+    "fileType": "JPEG, PNG, WebP veya PDF dosyası seçin.",
+    "fileCount": "En fazla 5 dosya ekleyebilirsiniz.",
+    "fileMissing": "Bu dosyayı yeniden seçin ya da talepten kaldırın.",
+    "uploadFailed": "Yükleme tamamlanamadı. Tekrar deneyin.",
+    "unknownDelivery": "Onay alınamadı. Aynı talebin gönderimini kontrol edin.",
+    "name": "Adınızı girin.", "topic": "Konu seçin.", "message": "Bir açıklama girin.",
+    "phone": "Geçerli bir telefon numarası girin.", "email": "Geçerli bir e-posta adresi girin.", "contact": "Telefon numarası veya e-posta adresi girin.",
+    "selection": "Bu konu için seçtiğiniz seçeneği kontrol edin.",
+    "maintenanceService": "Bu hizmet artık seçilemiyor. Başka bir hizmet seçin veya genel bir talep gönderin.",
+    "orderNumber": "Sipariş numarasını kontrol edin. Bu alanı boş bırakabilirsiniz."
+  }
+}

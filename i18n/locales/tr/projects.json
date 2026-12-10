@@ -1,0 +1,126 @@
+{
+  "public": {
+    "heading": "Tamamlanan projeler",
+    "empty": "Henüz yayımlanmış proje yok.",
+    "viewAll": "Tüm projeleri gör",
+    "gallery": {
+      "previous": "Önceki fotoğraf",
+      "next": "Sonraki fotoğraf",
+      "position": "Fotoğraf {{current}} / {{total}}",
+      "unavailable": "Fotoğraf yüklenemedi."
+    },
+    "finance": {
+      "installationCost": "Kurulum maliyeti",
+      "constructionCost": "Yapım maliyeti",
+      "billBefore": "Kurulum öncesi ortalama aylık fatura",
+      "billAfter": "Kurulum sonrası ortalama aylık fatura",
+      "electricityRevenue": "Elektrik satışından elde edilen gerçek gelir"
+    }
+  },
+  "title": "Projeler",
+  "newProject": "Yeni proje",
+  "creating": "Oluşturuluyor…",
+  "empty": "İçerik ve fotoğraf eklemek için ilk projenizi oluşturun.",
+  "untitled": "Başlıksız proje",
+  "editor": "Projeyi düzenle",
+  "edit": "Düzenle",
+  "back": "Projelere dön",
+  "featured": "Ana sayfada",
+  "types": {
+    "home": "Konut",
+    "business": "İşletme",
+    "investor_park": "Yatırım amaçlı güneş parkı"
+  },
+  "status": {
+    "draft": "Taslak",
+    "published": "Yayımlandı",
+    "hidden": "Gizli"
+  },
+  "editorCopy": {
+    "type": "Proje türü",
+    "selectType": "Bir tür seçin",
+    "locality": "Yerleşim yeri (isteğe bağlı)",
+    "content": "İçerik",
+    "translationHelp": "Yayımlamak için Bulgarca ve İngilizce gereklidir. Türkçe ve Ukraynaca isteğe bağlıdır.",
+    "languagePicker": "İçerik dili",
+    "languages": {
+      "bg": "Bulgarca",
+      "en": "İngilizce",
+      "tr": "Türkçe",
+      "uk": "Ukraynaca"
+    },
+    "complete": "Tamamlandı",
+    "incomplete": "Eksik",
+    "projectTitle": "Başlık",
+    "description": "Kısa açıklama",
+    "descriptionHelp": "Yapılan işi 1–2 cümleyle açıklayın.",
+    "photos": "Fotoğraflar",
+    "photoHelp": "İlk fotoğraf kapaktır. Yayımlamak için en az bir fotoğraf gerekir. JPEG, PNG veya WebP biçiminde, her biri en fazla 10 MiB olan 12 fotoğraf ekleyebilirsiniz.",
+    "addPhotos": "Fotoğraf ekle",
+    "uploadProgress": "Yükleme ilerlemesi",
+    "cover": "Kapak",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "remove": "Kaldır",
+    "removeConfirm": "Bu fotoğraf projeden kaldırılsın mı?",
+    "retry": "Yeniden dene",
+    "dismiss": "Dosyayı çıkar",
+    "photoAdded": "Fotoğraf eklendi.",
+    "photoMoved": "Fotoğraf sırası kaydedildi.",
+    "photoRemoved": "Fotoğraf kaldırıldı.",
+    "photoFormatError": "10 MiB boyutunu aşmayan, açılabilen bir JPEG, PNG veya WebP dosyası seçin.",
+    "money": "İsteğe bağlı tutarlar (EUR)",
+    "moneyTypeHelp": "İlgili alanları görmek için proje türünü seçin.",
+    "cost": "Kurulum maliyeti",
+    "parkCost": "Yapım maliyeti",
+    "billBefore": "Önceki ortalama aylık fatura",
+    "billAfter": "Sonraki ortalama aylık fatura",
+    "comparableBills": "İki fatura karşılaştırılabilir dönemlere ait",
+    "revenue": "Elektrik satışından elde edilen gerçek gelir",
+    "revenueFrom": "Başlangıç ayı",
+    "revenueTo": "Bitiş ayı",
+    "monthPlaceholder": "YYYY-AA",
+    "periodHelp": "Bu gelir için başlangıç ve bitiş ayını ve yılını girin.",
+    "changeTypeConfirm": "Türü değiştirdiğinizde girilen tutarlar silinir. Devam edilsin mi?",
+    "publication": "Yayımlama",
+    "needType": "Bir proje türü seçin.",
+    "needBulgarian": "Bulgarca başlık ve açıklama ekleyin.",
+    "needEnglish": "İngilizce başlık ve açıklama ekleyin.",
+    "needPhoto": "En az bir fotoğraf ekleyin.",
+    "publishedDetail": "Proje yayımlandı. Kaydedilen değişiklikler hemen geçerli olur.",
+    "ready": "Temel yayımlama koşulları karşılandı.",
+    "save": "Kaydet",
+    "publish": "Yayımla",
+    "hide": "Gizle",
+    "saving": "Kaydediliyor…",
+    "saved": "Değişiklikler kaydedildi.",
+    "hidden": "Proje gizlendi.",
+    "unsaved": "Kaydedilmemiş değişiklikler veya tamamlanmamış yüklemeler var. Düzenleyiciden çıkılsın mı?",
+    "fields": {
+      "required": "Bu alanı doldurun.",
+      "invalid": "Girilen değeri kontrol edin."
+    },
+    "errors": {
+      "forbidden": "Bu işlemi yapma yetkiniz yok.",
+      "missing": "Proje veya fotoğraf artık mevcut değil.",
+      "invalid": "Alanları ve yayımlama koşullarını kontrol edin.",
+      "stale": "Proje değişti. Düzenleyiciyi yeniden yükleyip değişiklikleri kontrol edin.",
+      "storage": "Fotoğraf kaydedilemedi. Yeniden deneyin veya başka bir dosya yükleyin.",
+      "photoLimit": "Projeye en fazla 12 fotoğraf ekleyebilirsiniz.",
+      "lastPhoto": "Son fotoğrafı kaldırmadan önce projeyi gizleyin.",
+      "expired": "Yüklemenin süresi doldu. Dosyayı çıkarıp yeniden seçin.",
+      "network": "Bağlantı kesildi. Yeniden deneyin."
+    },
+    "types": {
+      "home": "Konut",
+      "business": "İşletme",
+      "investor_park": "Yatırım amaçlı güneş parkı"
+    },
+    "status": {
+      "draft": "Taslak",
+      "published": "Yayımlandı",
+      "hidden": "Gizli"
+    },
+    "featured": "Ana sayfada"
+  }
+}

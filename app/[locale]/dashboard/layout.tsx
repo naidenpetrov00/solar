@@ -1,7 +1,11 @@
 import { getT } from "@/i18n.server";
 import {
   dashboardCatalogRouteSlug,
+  dashboardContactsRouteSlug,
+  dashboardInquiriesRouteSlug,
   dashboardPromotionsRouteSlug,
+  dashboardMaintenanceRouteSlug,
+  dashboardProjectsRouteSlug,
   dashboardRouteSlug,
   dashboardUsersRouteSlug,
   dashboardOrdersRouteSlug,
@@ -40,6 +44,20 @@ export default async function DashboardLayout({
           },
         ]
       : []),
+    ...(currentUser && hasPermission(currentUser.role, "maintenance:view")
+      ? [
+          {
+            href: localizedPath(locale, dashboardMaintenanceRouteSlug),
+            label: t("dashboard:pages.dashboard.navigation.maintenance"),
+          },
+        ]
+      : []),
+    ...(currentUser && hasPermission(currentUser.role, "projects:view")
+      ? [{
+          href: localizedPath(locale, dashboardProjectsRouteSlug),
+          label: t("dashboard:pages.dashboard.navigation.projects"),
+        }]
+      : []),
     ...(currentUser && hasPermission(currentUser.role, "customer:view")
       ? [
           {
@@ -56,6 +74,15 @@ export default async function DashboardLayout({
           },
         ]
       : []),
+    ...(currentUser && !currentUser.banned && hasPermission(currentUser.role, "inquiries:view")
+      ? [{
+          href: localizedPath(locale, dashboardInquiriesRouteSlug),
+          label: t("dashboard:pages.dashboard.navigation.inquiries"),
+        }]
+      : []),
+    ...(currentUser && !currentUser.banned && hasPermission(currentUser.role, "contacts:view")
+      ? [{ href: localizedPath(locale, dashboardContactsRouteSlug), label: t("dashboard:pages.dashboard.navigation.contacts") }]
+      : []),
   ];
 
   return (
@@ -67,6 +94,7 @@ export default async function DashboardLayout({
         <DashboardNavigation
           ariaLabel={t("accessibility.dashboardNavigation")}
           items={items}
+          toggleLabel={t("dashboard:pages.dashboard.navigation.toggle")}
         />
       </aside>
       {children}

@@ -18,3 +18,8 @@ export * from "@/db/schema/order-items";
 export * from "@/db/schema/order-events";
 export * from "@/db/schema/order-notifications";
 export * from "@/db/schema/order-relations";
+export * from "@/db/schema/maintenance-services";
+export * from "@/db/schema/projects";
+export * from "@/db/schema/inquiries";
+export * from "@/db/schema/contact-rate-limits";
+export * from "@/db/schema/public-contacts";

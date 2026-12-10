@@ -6,6 +6,9 @@
   "navigation": {
     "brand": "Solar",
     "home": "Home",
+    "forHome": "For home",
+    "forBusiness": "For business",
+    "maintenance": "Maintenance",
     "shop": "Shop",
     "projects": "Projects",
     "cart": "Cart",
@@ -22,6 +25,7 @@
   },
   "accessibility": {
     "skipToContent": "Skip to main content",
+    "backToTop": "Back to top",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mainNavigation": "Main navigation",
@@ -48,24 +52,200 @@
       "returnHome": "Return to the home page"
     },
     "home": {
-      "title": "Solar systems for homes and businesses",
-      "description": "Explore solar systems for homes and businesses.",
+      "title": "Solar solutions for homes and businesses",
+      "description": "Solar-system installation, equipment and maintenance for homes and business properties.",
       "hero": {
-        "headline": "We build solar systems for homes and businesses.",
-        "pathsLabel": "Choose a solar solution type",
-        "homePath": "Home",
-        "businessPath": "Business"
+        "headline": "Solar solutions for homes and businesses.",
+        "supporting": "Installation · equipment · maintenance",
+        "pathsLabel": "Choose the right direction",
+        "homePath": "For home",
+        "homePathDescription": "Systems for houses and yards.",
+        "businessPath": "For business",
+        "businessPathDescription": "Systems for business properties and solar parks.",
+        "maintenancePath": "Maintenance",
+        "shopPath": "Shop"
       },
-      "sections": {
-        "residentialTitle": "Home",
-        "businessTitle": "Business"
+      "directions": {
+        "title": "Solar solutions shaped around your project",
+        "home": {
+          "title": "For home",
+          "description": "Solar systems for houses and yards, considered around the property and the household's needs.",
+          "cta": "Explore home solutions"
+        },
+        "business": {
+          "title": "For business",
+          "description": "Systems for warehouses, halls, workshops and other business properties, as well as investor-owned solar parks. We prepare a preliminary technical solution and assist with the required project documentation.",
+          "cta": "Explore business solutions"
+        },
+        "maintenance": {
+          "title": "Maintenance",
+          "description": "Cleaning and grounds care, technical inspections and follow-up repairs — once or on a recurring basis, including installations built by another company.",
+          "cta": "Explore maintenance"
+        },
+        "shop": {
+          "title": "Shop",
+          "description": "Solar equipment for residential and business projects.",
+          "cta": "Go to the shop"
+        }
       },
-      "residential": {
-        "introduction": "Browse the published categories and products to find a suitable starting point for your home.",
-        "catalogCta": "Explore the catalog"
+      "process": {
+        "title": "From enquiry to maintenance",
+        "introduction": "A clear path from the first conversation through installation and the care that follows.",
+        "documentationNote": "Where needed, we assist with the required project documentation.",
+        "steps": {
+          "enquiry": "Enquiry",
+          "survey": "Site survey",
+          "proposal": "Proposal",
+          "documentation": "Documentation",
+          "delivery": "Delivery",
+          "installation": "Installation",
+          "maintenance": "Maintenance"
+        }
+      },
+      "contact": {
+        "title": "Let's discuss your project",
+        "description": "Tell us about the property and what you need so we can agree on the right next step.",
+        "cta": "Discuss your project"
       }
     },
+    "forHome": {
+      "title": "Solar solutions for the home",
+      "description": "Solar systems for household self-consumption and autonomous home electricity solutions.",
+      "hero": {
+        "headline": "Solar solutions for your home.",
+        "introduction": "From a system for household self-consumption to a complete autonomous electricity solution — shaped around the property, consumption and technical assessment.",
+        "autonomyCta": "Discuss an autonomous home",
+        "selfConsumptionCta": "Discuss a self-consumption system"
+      },
+      "selfConsumption": {
+        "title": "Energy for your household consumption.",
+        "description": "A solar system produces electricity for the household’s current needs and is planned around the particular property.",
+        "assessment": "The appropriate solution is established after discussing consumption and surveying the site.",
+        "cta": "Discuss a home system"
+      },
+      "autonomy": {
+        "title": "Autonomous electricity for the home.",
+        "description": "A complete solution combines energy production, storage and management. Capacity and configuration are determined for the specific property and its consumption.",
+        "imageAlt": "Inverter, batteries and electrical panel installed indoors.",
+        "imageCaption": "A look inside a home solar installation. The inverter, batteries and electrical panel are fitted together.",
+        "parts": {
+          "production": {
+            "title": "Solar production",
+            "description": "Panels generate electricity according to site conditions and the available area."
+          },
+          "storage": {
+            "title": "Battery storage",
+            "description": "Batteries store part of the generated energy for use outside production hours."
+          },
+          "management": {
+            "title": "Energy management",
+            "description": "Management coordinates the home’s energy production, storage and consumption."
+          }
+        },
+        "assessment": "Full autonomy depends on the site, consumption profile, available area and technical assessment.",
+        "cta": "Discuss an autonomous home",
+        "waterNote": "For complete autonomous-home solutions, autonomy of the water supply can also be discussed."
+      },
+      "equipment": {
+        "title": "Equipment suited to the project.",
+        "introduction": "The equipment approach applies across all home solutions.",
+        "supplied": {
+          "title": "Equipment supply",
+          "description": "We can propose and supply the equipment as part of the complete solution."
+        },
+        "customerOwned": {
+          "title": "Already purchased equipment",
+          "description": "We can consider installing customer-purchased equipment after inspecting the site and checking the condition and compatibility of the components."
+        }
+      },
+      "journey": {
+        "title": "From enquiry to ongoing care.",
+        "introduction": "A clear sequence for preparing, delivering and maintaining the solution.",
+        "steps": {
+          "consultation": "Consultation and site survey",
+          "solution": "Technical solution and proposal",
+          "deliveryInstallation": "Equipment, delivery and installation",
+          "documentationMaintenance": "Documentation assistance and ongoing maintenance"
+        }
+      },
+      "support": {
+        "title": "Care for the system after installation.",
+        "description": "Periodic care supports the reliable operation of a household solar system over time.",
+        "imageAlt": "A row of photovoltaic panels on a metal roof.",
+        "items": {
+          "cleaning": "Panel cleaning",
+          "inspection": "Inspection and checks",
+          "technical": "Technical maintenance"
+        },
+        "maintenanceCta": "Explore maintenance",
+        "shopCta": "Equipment from the shop"
+      },
+      "closing": {
+        "title": "Let’s discuss the right solution for your home.",
+        "description": "Choose the direction that matches your goal. Details are established through a conversation and technical assessment.",
+        "installationCta": "Installation enquiry",
+        "autonomyCta": "Autonomous-home enquiry"
+      }
+    },
+    "forBusiness": {
+      "title": "Solar systems for business",
+      "description": "Solar systems for business properties and investor solar parks, including equipment, installation and documentation assistance.",
+      "hero": {
+        "headline": "Solar systems for business and investor solar parks.",
+        "introduction": "Solutions for active business properties and parks intended for electricity production and sale.",
+        "cta": "Discuss a business project"
+      },
+      "directions": {
+        "title": "Two directions for business projects.",
+        "properties": {
+          "title": "Systems for business properties",
+          "description": "Solar systems for warehouses, halls, workshops, production facilities and other business properties, shaped around the site and operational needs.",
+          "cta": "Discuss a system for a business property"
+        },
+        "parks": {
+          "title": "Investor solar parks",
+          "description": "Solutions for ground-mounted solar parks intended for electricity production and sale, with scope defined by the specific project.",
+          "imageAlt": "Rows of solar panels in a ground-mounted photovoltaic park.",
+          "cta": "Discuss an investor solar park"
+        }
+      },
+      "scope": {
+        "title": "From technical direction to installation.",
+        "introduction": "The work is structured around the property, required equipment and orderly delivery.",
+        "steps": {
+          "preliminary": "Preliminary technical solution",
+          "equipment": "Equipment",
+          "delivery": "Delivery",
+          "installation": "Installation",
+          "documentation": "Assistance with the required project documentation"
+        },
+        "customerEquipment": "Installation of equipment already purchased by the customer may be considered after a technical review of the equipment and site."
+      },
+      "maintenance": {
+        "title": "Periodic care for an operating system.",
+        "description": "Maintenance covers the site and the technical condition of the installation according to the property’s needs.",
+        "imageAlt": "Rows of panels at a ground-mounted solar installation.",
+        "items": {
+          "cleaning": "Panel cleaning",
+          "siteCare": "Mowing and site care",
+          "inspection": "Inspection and checks",
+          "technical": "Technical maintenance"
+        },
+        "cta": "Explore maintenance",
+        "shopCta": "Equipment from the shop"
+      },
+      "closing": {
+        "title": "Let’s discuss your business project.",
+        "description": "Tell us about the property and project objective so we can establish the appropriate next step.",
+        "cta": "Send an enquiry"
+      }
+    },
+    "maintenance": {
+      "title": "Solar system maintenance",
+      "description": "Panel cleaning, grounds care and technical maintenance for homes, business properties and solar parks."
+    },
     "shop": {
+      "mobileDescription": "Explore products for your solar project.",
       "title": "Catalog",
       "description": "Browse published product categories and find a suitable solution for your project.",
       "categories": "Categories",
@@ -145,6 +325,10 @@
     "dashboard": {
       "orders": { "title": "Orders", "description": "Review and manage customer orders." },
       "orderDetail": { "title": "Order details", "description": "Review order contents, lifecycle, payment status, and history." }
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Information about solar projects."
     },
     "contact": {
       "title": "Contact"

@@ -8,6 +8,8 @@
   --dashboard-rail-foreground: #ffffff;
   --dashboard-rail-muted: rgba(255, 255, 255, 0.7);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   min-height: calc(100svh - 4.5rem);
   background: var(--dashboard-surface);
   color: var(--dashboard-foreground);
@@ -57,6 +59,7 @@
 }
 
 .dashboard-main {
+  min-width: 0;
   width: min(100%, 72rem);
   padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 6vw, 5rem);
 }
@@ -132,10 +135,24 @@
   }
 
   .dashboard-main {
+  min-width: 0;
     padding-inline: clamp(3rem, 7vw, 7rem);
   }
 
   .dashboard-introduction h1 {
     font-size: 3.5rem;
   }
+}
+
+.dashboard-nav-toggle { display: flex; width: 100%; justify-content: space-between; color: inherit; border-color: rgba(255, 255, 255, 0.35); background: transparent; }
+.dashboard-nav-links[data-open="false"] { display: none; }
+.dashboard-overview-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 59.999rem) {
+  .dashboard-rail { gap: 0; padding-block: 0.5rem; }
+  .dashboard-rail-title { display: none; }
+  .dashboard-rail nav { border-top: 0; }
+}
+@media (min-width: 60rem) {
+  .dashboard-nav-toggle { display: none; }
+  .dashboard-nav-links[data-open="false"] { display: block; }
 }

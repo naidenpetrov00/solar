@@ -1,0 +1,141 @@
+{
+  "pages": {
+    "dashboard": {
+      "maintenance": {
+        "title": "Bakım hizmetleri",
+        "description": "Üç sabit hizmetin görünürlüğünü, sıklık seçeneklerini ve avro fiyatlarını yönetin.",
+        "readOnly": "Görüntüleme erişiminiz var ancak hizmetleri değiştiremezsiniz.",
+        "serviceNames": {
+          "panel-cleaning": "Panel temizliği",
+          "grounds-care": "Biçme ve arazi bakımı",
+          "technical-maintenance": "Teknik değerlendirme ve bakım"
+        },
+        "currency": "EUR",
+        "technicalPricing": "Teknik bakım için düzenlenebilir bir tutar yoktur. İnceleme sonrası fiyatlandırma metni uygulama tarafından yönetilir.",
+        "fields": {
+          "isActive": {
+            "label": "Herkese açık",
+            "help": "Gizli hizmetler herkese açık okuma arayüzünde döndürülmez."
+          },
+          "oneTimeAvailable": {
+            "label": "Tek seferlik hizmet",
+            "help": "Hizmetin tek seferlik bir seçenek olarak sunulmasını sağlar."
+          },
+          "periodicAvailable": {
+            "label": "Periyodik hizmet",
+            "help": "Periyodik bakım görüşme sonrasında kararlaştırılır ve çevrim içi abonelik değildir."
+          },
+          "oneTimePrice": {
+            "label": "Tek seferlik fiyat",
+            "help": "En fazla iki ondalık basamaklı pozitif bir tutar girin. Virgül ve nokta ayırıcıları kabul edilir."
+          },
+          "oneTimePriceUnit": {
+            "label": "Birim (BG) — tek seferlik",
+            "help": "İsteğe bağlıdır. Bulgarca sayfada gösterilir; örneğin “на декар”."
+          },
+          "oneTimePriceUnitEn": {
+            "label": "Birim (EN) — tek seferlik",
+            "help": "İsteğe bağlıdır. İngilizce, Türkçe ve Ukraynaca sayfalarda gösterilir; örneğin “per decare”."
+          },
+          "periodicPriceUnit": {
+            "label": "Birim (BG) — periyodik",
+            "help": "İsteğe bağlıdır. Bulgarca sayfada gösterilir; örneğin “на декар”."
+          },
+          "periodicPriceUnitEn": {
+            "label": "Birim (EN) — periyodik",
+            "help": "İsteğe bağlıdır. İngilizce, Türkçe ve Ukraynaca sayfalarda gösterilir; örneğin “per decare”."
+          },
+          "periodicPrice": {
+            "label": "Periyodik fiyat",
+            "help": "En fazla iki ondalık basamaklı pozitif bir tutar girin. Virgül ve nokta ayırıcıları kabul edilir."
+          }
+        },
+        "states": {
+          "active": "Etkin",
+          "hidden": "Gizli"
+        },
+        "actions": {
+          "save": "Kaydet",
+          "saving": "Kaydediliyor…",
+          "reload": "Yeniden yükle"
+        },
+        "validation": {
+          "invalid": "Değer geçersiz.",
+          "required": "Etkin sıklık için bir fiyat girin.",
+          "priceUnit": "Birimi tek satırda ve en fazla 60 karakterle girin.",
+          "frequency": "Etkin bir hizmet en az bir sıklık seçeneği sunmalıdır."
+        },
+        "results": {
+          "SAVED": "Hizmet kaydedildi.",
+          "INVALID_INPUT": "İşaretli alanları kontrol edip yeniden deneyin.",
+          "FORBIDDEN": "Bu değişikliği yapma izniniz yok.",
+          "NOT_FOUND": "Hizmet artık kullanılamıyor.",
+          "STALE": "Hizmet bu sırada değiştirildi. Devam etmeden önce sayfayı yeniden yükleyin.",
+          "INCOMPLETE_FIXED_SET": "Sabit hizmet kümesi tam olarak başlatılmamış."
+        }
+      }
+    },
+    "public": {
+      "hero": {
+        "title": "Güneş enerjisi sistemleri bakımı",
+        "description": "Konutlar, ticari mülkler ve güneş enerjisi santralleri için bakım. Sisteminizin ihtiyaçlarını görüşmek için bize ulaşın.",
+        "cta": "Bakım talebi gönderin"
+      },
+      "services": {
+        "title": "Bakım hizmetleri",
+        "introduction": "Hizmetleri inceleyin ve tesisinizin ihtiyaçlarına uygun olanı seçin.",
+        "items": {
+          "panel-cleaning": {
+            "title": "Panel temizliği",
+            "description": "Tesisin durumuna ve ihtiyaçlarına göre fotovoltaik panel temizliği.",
+            "imageAlt": "Fotovoltaik panellerin yüzeyinin yakından görünümü",
+            "cta": "Panel temizliği talebi gönderin"
+          },
+          "grounds-care": {
+            "title": "Biçme ve arazi bakımı",
+            "description": "Güneş paneli dizilerinin çevresindeki bitki örtüsünün ve erişim alanlarının tesise göre bakımı.",
+            "imageAlt": "Yere monte edilen güneş panellerinin sıraları arasındaki zemin",
+            "cta": "Arazi bakımı talebi gönderin"
+          },
+          "technical-maintenance": {
+            "title": "Teknik değerlendirme ve bakım",
+            "description": "Sistemde belirlenen ihtiyaçlara göre durum değerlendirmesi ve ardından teknik çalışma.",
+            "imageAlt": "Bir odada bulunan inverter, bataryalar ve elektrik panosu",
+            "paidTitle": "Sonraki ücretli bakım",
+            "assessmentTitle": "Ücretsiz ilk teknik değerlendirme",
+            "assessmentDescription": "İlk değerlendirme ücretsizdir. Gerekirse yerinde ziyaret ayrıca planlanır.",
+            "cta": "Teknik bakım talebi gönderin"
+          }
+        },
+        "empty": {
+          "title": "Şu anda yayımlanmış bir hizmet yok",
+          "description": "Tesisinizin durumunu ve olası sonraki adımları görüşmek için bizimle iletişime geçin.",
+          "cta": "Bizimle iletişime geçin"
+        }
+      },
+      "pricing": {
+        "label": "Hizmet durumu ve tahmini fiyat",
+        "oneTime": "Tek seferlik hizmet",
+        "periodic": "Periyodik bakım",
+        "from": "{{amount}} tutarından başlayan",
+        "afterInspection": "İnceleme sonrası fiyat"
+      },
+      "process": {
+        "title": "Bakım süreci nasıl işler",
+        "description": "İşin kapsamı, fiyatı ve çalışma programı uygulamadan önce kararlaştırılır.",
+        "steps": {
+          "enquiry": "Talebinizi gönderin",
+          "assessment": "İlk değerlendirmeyi yapalım",
+          "proposal": "Teklifi hazırlayalım",
+          "execution": "Kararlaştırılan işi uygulayalım",
+          "care": "Devam eden bakımı planlayalım"
+        }
+      },
+      "closing": {
+        "title": "Sisteminizin mevcut durumuyla başlayalım",
+        "description": "Tesisi ve ihtiyacı anlatın. İlk değerlendirme ve somut sonraki adımlarla devam edelim.",
+        "cta": "Talep gönderin"
+      }
+    }
+  }
+}

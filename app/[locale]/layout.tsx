@@ -9,6 +9,7 @@ import { hasPermission } from "@/lib/permission-policy";
 import { getPublicSiteUrl } from "@/lib/server-env";
 import { getWebPushPublicConfig } from "@/lib/web-push/config";
 import { Navigation } from "./_components/navigation";
+import { ScrollToTop } from "./_components/scroll-to-top";
 import {
   openGraphLocale,
   routeDefinitions,
@@ -77,9 +78,10 @@ export default async function LocaleLayout({
     ["common", "notifications"],
     [locale, "bg"],
   );
-  const navigationRoutes = routeDefinitions.map(({ slug, key }) => ({
+  const navigationRoutes = routeDefinitions.map(({ slug, key, placement }) => ({
     slug,
     label: t(`navigation.${key}`),
+    placement,
   }));
   const languageNames = Object.fromEntries(
     supportedLocales.map((supportedLocale) => [
@@ -98,6 +100,7 @@ export default async function LocaleLayout({
       <body className="site-page min-h-full">
         <I18nProvider language={locale} resources={resources}>
           <a
+            id="skip-to-content"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-zinc-950 focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
             href="#main-content"
           >
@@ -106,7 +109,7 @@ export default async function LocaleLayout({
           <Navigation
             locale={locale}
             brandLabel={t("navigation.brand")}
-            ctaLabel={t("navigation.requestQuote")}
+            ctaLabel={t("navigation.contact")}
             cartLabel={t("navigation.cart")}
             menuLabel={t("accessibility.openMenu")}
             closeMenuLabel={t("accessibility.closeMenu")}
@@ -150,6 +153,7 @@ export default async function LocaleLayout({
             routes={navigationRoutes}
           />
           {children}
+          <ScrollToTop label={t("accessibility.backToTop")} />
         </I18nProvider>
       </body>
     </html>

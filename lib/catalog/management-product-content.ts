@@ -22,6 +22,7 @@ import {
   assertFresh,
 } from "@/lib/catalog/management-access";
 import { normalizeProductTranslations } from "@/lib/catalog/management-product-input";
+import { hasAllCatalogLocales } from "@/lib/catalog/model";
 import { replaceProductTranslations } from "./management-product-translations";
 import {
   getProductAdditionalCategoryIds,

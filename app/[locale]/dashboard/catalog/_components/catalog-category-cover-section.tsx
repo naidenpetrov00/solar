@@ -171,7 +171,7 @@ export function CategoryCoverSection({ detail, labels, locale, canManage, isDirt
       <div className="dashboard-catalog-item-controls">
         {prepared ? <DashboardButton type="button" onClick={() => void upload()}>{cover ? labels.cover.replace : labels.cover.upload}</DashboardButton> : null}
         {cover && !prepared ? <DashboardButton type="button" onClick={() => void saveAlt()}>{labels.cover.save}</DashboardButton> : null}
-        {cover ? <DashboardButton type="button" variant="danger" onClick={async () => { if (!window.confirm(labels.cover.deleteConfirm)) return; const result = await deleteCatalogCategoryCoverAction({ locale, categoryId: detail.id, expectedAssetsUpdatedAt: revision }); if (result.status === "success") { applySlice(result.data); if (result.data.cleanupPending) setError(labels.cover.cleanupPending); requestAnimationFrame(() => inputRef.current?.focus()); } else { if (result.code === "STALE") await reconcileRevision(); setStatus("error"); setError(result.code); } }}>{labels.cover.remove}</DashboardButton> : null}
+        {cover ? <DashboardButton type="button" tone="danger" onClick={async () => { if (!window.confirm(labels.cover.deleteConfirm)) return; const result = await deleteCatalogCategoryCoverAction({ locale, categoryId: detail.id, expectedAssetsUpdatedAt: revision }); if (result.status === "success") { applySlice(result.data); if (result.data.cleanupPending) setError(labels.cover.cleanupPending); requestAnimationFrame(() => inputRef.current?.focus()); } else { if (result.code === "STALE") await reconcileRevision(); setStatus("error"); setError(result.code); } }}>{labels.cover.remove}</DashboardButton> : null}
       </div>
     </fieldset>
   </details>;

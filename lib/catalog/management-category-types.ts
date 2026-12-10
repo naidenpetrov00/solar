@@ -34,7 +34,6 @@ export type ManagedCatalogCategoryTreeItem = {
   sortOrder: number;
   status: "draft" | "published" | "archived";
   updatedAt: string;
-  assetsUpdatedAt: string;
 };
 
 export type ManagedCatalogCategoryDetail = {
@@ -48,6 +47,7 @@ export type ManagedCatalogCategoryDetail = {
   publishedAt: string | null;
   archivedAt: string | null;
   updatedAt: string;
+  assetsUpdatedAt: string;
   translations: Array<{
     locale: CatalogLocale;
     name: string;

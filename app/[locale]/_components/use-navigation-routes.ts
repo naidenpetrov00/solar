@@ -1,6 +1,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   isAuthRouteSlug,
+  isDashboardInquiryRouteSlug,
   isDashboardOrderRouteSlug,
   isCustomerOrderRouteSlug,
   isLocaleEquivalentSlug,
@@ -8,6 +9,7 @@ import {
 } from "../_lib/routes";
 import { localizedAuthLanguagePath, localizedAuthPath } from "../_lib/auth-routes";
 import { localizedReturnPath, safePublicReturnPath } from "../_lib/return-paths";
+import { contactFormPath } from "../_lib/contact-form-path";
 import {
   navigationLocales as locales,
   type NavigationRoute,
@@ -25,8 +27,10 @@ export function useNavigationRoutes(locale: string, routes: NavigationRoute[]) {
   const activeSlug =
     pathWithoutLocale === "/" ? "" : pathWithoutLocale.slice(1);
   const isHomePage = activeSlug === "";
-  const homeRoute = routes[0];
-  const interiorRoutes = routes.slice(1);
+  const homeRoute = routes.find((route) => route.placement === "home") ?? routes[0];
+  const interiorRoutes = routes.filter(
+    (route) => route.placement === "primary",
+  );
   const currentSearch = searchParams.toString();
   const currentPath = `${pathname}${currentSearch ? `?${currentSearch}` : ""}`;
   const returnTo = safePublicReturnPath(currentPath, locale);
@@ -38,7 +42,9 @@ export function useNavigationRoutes(locale: string, routes: NavigationRoute[]) {
     activeSlug.startsWith("shop/") ||
     activeSlug.startsWith("products/");
   const localizedRoute = (targetLocale: string) =>
-    isDashboardOrderRouteSlug(activeSlug) || isCustomerOrderRouteSlug(activeSlug)
+    activeSlug === "contact"
+      ? contactFormPath(targetLocale, searchParams)
+      : isDashboardOrderRouteSlug(activeSlug) || isCustomerOrderRouteSlug(activeSlug) || isDashboardInquiryRouteSlug(activeSlug)
       ? localizedReturnPath(locale, targetLocale, currentPath)
       : isCatalogEntity
       ? `/api/catalog/locale-route?${new URLSearchParams({

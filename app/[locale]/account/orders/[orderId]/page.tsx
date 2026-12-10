@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t("page.detailTitle"),
     description: t("page.detailDescription"),
-    alternates: { canonical: null, languages: null },
+    alternates: null,
     robots: { index: false, follow: false },
   };
 }

@@ -71,7 +71,9 @@ async function CatalogBrowse({
             </figure>
           ) : null}
           <h1>{title ?? t("pages.shop.title")}</h1>
-          <p>{introduction ?? t("pages.shop.description")}</p>
+          {currentCategory ? <p>{introduction ?? t("pages.shop.description")}</p> : (
+            <p><span className="catalog-intro-full">{t("pages.shop.description")}</span><span className="catalog-intro-mobile">{t("pages.shop.mobileDescription")}</span></p>
+          )}
         </header>
         <div className="catalog-commerce-layout">
           <CatalogSidebar

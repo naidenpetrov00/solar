@@ -1,0 +1,64 @@
+{
+  "title": "Inquiries",
+  "unassigned": "Unassigned",
+  "fields": {
+    "date": "Date",
+    "name": "Name",
+    "topic": "Topic",
+    "status": "Status",
+    "assignee": "Assignee",
+    "audience": "Who the project is for",
+    "project": "Business project type",
+    "maintenanceService": "Maintenance service",
+    "orderNumber": "Order number",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "topics": {
+    "installation": "Installation",
+    "autonomous-power": "Off-grid power",
+    "maintenance": "Maintenance",
+    "equipment": "Equipment and purchases",
+    "order-question": "Order question",
+    "other": "Other"
+  },
+  "statuses": { "new": "New", "in-progress": "In progress", "closed": "Closed" },
+  "audiences": { "home": "For homes", "business": "For businesses" },
+  "projects": { "business-property": "Commercial property", "investor-park": "Investor solar park" },
+  "maintenanceServices": {
+    "panel-cleaning": "Panel cleaning",
+    "grounds-care": "Grounds maintenance",
+    "technical-maintenance": "Technical maintenance"
+  },
+  "list": {
+    "label": "Inquiry list",
+    "empty": "There are no inquiries yet.",
+    "emptyPage": "There are no inquiries on this page.",
+    "pagination": "Inquiry pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}}"
+  },
+  "detail": {
+    "title": "Inquiry details",
+    "back": "Back to inquiries",
+    "message": "Message",
+    "attachments": "Attachments",
+    "download": "Download {{filename}}"
+  },
+  "actions": {
+    "claim": "Take inquiry",
+    "close": "Close inquiry",
+    "transfer": "Transfer",
+    "pending": "Saving…",
+    "selectAssignee": "Select an assignee"
+  },
+  "results": {
+    "saved": "The change was saved.",
+    "stale": "This inquiry has changed. Review its current status.",
+    "forbidden": "You do not have permission to manage inquiries.",
+    "invalidAssignee": "The selected person can no longer manage inquiries. Select another assignee.",
+    "invalid": "Choose a valid action and try again."
+  },
+  "notification": { "subject": "New Solar inquiry", "open": "Open the inquiry in the admin panel" }
+}

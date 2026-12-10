@@ -1,0 +1,584 @@
+.maintenance-page {
+  --maintenance-surface: var(--audience-paper);
+  --maintenance-foreground: var(--audience-ink);
+  --maintenance-muted: var(--audience-muted);
+  --maintenance-rule: var(--audience-rule);
+  overflow: hidden;
+  background: var(--maintenance-surface);
+}
+
+:root[data-theme="dark"] .maintenance-page {
+  --maintenance-surface: #252c26;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .maintenance-page {
+    --maintenance-surface: #252c26;
+  }
+}
+
+.maintenance-service-scene:nth-child(odd),
+.maintenance-services:not(:has(.maintenance-service-scene:last-child:nth-child(odd)))
+  + .maintenance-process,
+.maintenance-services:has(.maintenance-service-scene:last-child:nth-child(odd))
+  ~ .maintenance-closing {
+  --maintenance-surface: var(--audience-dark);
+  --maintenance-foreground: #fff;
+  --maintenance-muted: var(--audience-dark-muted);
+  --maintenance-rule: rgba(255, 255, 255, 0.24);
+}
+
+.maintenance-page ::selection {
+  background: #fcd34d;
+  color: #11130f;
+}
+
+.maintenance-cover-image {
+  object-fit: cover;
+}
+
+.maintenance-hero {
+  display: grid;
+  min-height: 0;
+  background: var(--audience-dark);
+  color: #fff;
+}
+
+.maintenance-hero > *,
+.maintenance-service-scene > * {
+  min-width: 0;
+}
+
+.maintenance-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  container-type: inline-size;
+}
+
+.maintenance-hero-copy h1 {
+  max-width: 16ch;
+  font-size: min(clamp(2.35rem, 9vw, 5.7rem), 11.5cqi);
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.maintenance-hero-copy p {
+  max-width: 56ch;
+  margin-top: 1rem;
+  color: var(--audience-dark-muted);
+  font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+  line-height: 1.62;
+}
+
+.maintenance-hero-copy .ui-button {
+  align-self: flex-start;
+  margin-top: 1.25rem;
+}
+
+.maintenance-hero-media,
+.maintenance-service-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--audience-dark);
+}
+
+.maintenance-hero-media {
+  min-height: clamp(15rem, 55vw, 42rem);
+}
+
+.maintenance-hero-media::after,
+.maintenance-service-media::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(9, 11, 10, 0.12);
+  content: "";
+}
+
+.maintenance-hero-media img {
+  object-position: 52% 66%;
+  filter: saturate(0.82) contrast(1.06);
+}
+
+.maintenance-coverage,
+.maintenance-services,
+.maintenance-process,
+.maintenance-closing {
+  padding-inline: 1.25rem;
+}
+
+.maintenance-coverage {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--audience-rule);
+}
+
+.maintenance-coverage-heading {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.maintenance-coverage h2 {
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+}
+
+.maintenance-coverage-heading p,
+.maintenance-services-introduction p,
+.maintenance-frequency-guide dd,
+.maintenance-empty-state p,
+.maintenance-process-introduction p,
+.maintenance-closing p {
+  color: var(--maintenance-muted);
+  line-height: 1.65;
+}
+
+.maintenance-coverage-heading p {
+  max-width: 56ch;
+}
+
+.maintenance-coverage ul {
+  display: grid;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--audience-rule);
+  list-style: none;
+}
+
+.maintenance-coverage li {
+  display: flex;
+  min-height: 5.25rem;
+  align-items: center;
+  border-bottom: 1px solid var(--audience-rule);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.maintenance-services {
+  padding-top: clamp(4rem, 9vw, 8rem);
+}
+
+.maintenance-services-introduction {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.maintenance-services-introduction h2,
+.maintenance-process h2,
+.maintenance-closing h2 {
+  font-size: clamp(2.6rem, 8.5vw, 5.75rem);
+}
+
+.maintenance-services-introduction p {
+  max-width: 58ch;
+}
+
+.maintenance-frequency-guide {
+  display: grid;
+  margin: 3rem 0 0;
+  border-top: 1px solid var(--audience-rule);
+}
+
+.maintenance-frequency-guide div {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--audience-rule);
+}
+
+.maintenance-frequency-guide dt {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.maintenance-frequency-guide dd {
+  max-width: 58ch;
+  margin: 0.65rem 0 0;
+}
+
+.maintenance-service-sequence {
+  margin-inline: -1.25rem;
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+
+.maintenance-service-scene {
+  display: grid;
+  background: var(--maintenance-surface);
+  color: var(--maintenance-foreground);
+}
+
+.maintenance-service-media {
+  min-height: clamp(15rem, 58vw, 40rem);
+}
+
+.maintenance-service-scene--panel-cleaning .maintenance-service-media img {
+  object-position: 60% 70%;
+}
+
+.maintenance-service-scene--grounds-care .maintenance-service-media img {
+  object-position: 50% 64%;
+}
+
+.maintenance-service-scene--technical-maintenance .maintenance-service-media img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.maintenance-service-media img {
+  filter: saturate(0.84) contrast(1.05);
+}
+
+.maintenance-service-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3.5rem, 8vw, 6rem) 1.25rem;
+}
+
+.maintenance-service-copy h3 {
+  max-width: 16ch;
+  font-size: clamp(2.35rem, 7vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.maintenance-service-description {
+  max-width: 58ch;
+  margin-top: 1.35rem;
+  color: var(--maintenance-muted);
+  line-height: 1.65;
+}
+
+.maintenance-assessment-note {
+  max-width: 64ch;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(252, 211, 77, 0.72);
+}
+
+.maintenance-assessment-note h4 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.maintenance-assessment-note p {
+  margin-top: 0.75rem;
+  color: var(--maintenance-muted);
+  line-height: 1.62;
+}
+
+.maintenance-price-list {
+  margin: 2.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--maintenance-rule);
+  list-style: none;
+}
+
+.maintenance-price-list li {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--maintenance-rule);
+}
+
+.maintenance-price-list span {
+  color: var(--maintenance-muted);
+  font-size: 0.92rem;
+}
+
+.maintenance-price-list strong {
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.maintenance-technical-price {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.maintenance-service-action {
+  align-self: flex-start;
+  margin-top: 2rem;
+}
+
+.maintenance-service-action .audience-arrow {
+  transition: transform 180ms ease-out;
+}
+
+.maintenance-service-action:hover .audience-arrow,
+.maintenance-service-action:focus-visible .audience-arrow {
+  transform: translateX(0.2rem);
+}
+
+.maintenance-empty-state {
+  margin-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(3rem, 7vw, 5rem);
+  border-block: 1px solid var(--audience-rule);
+}
+
+.maintenance-empty-state h3 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 6vw, 3.75rem);
+}
+
+.maintenance-empty-state p {
+  max-width: 58ch;
+  margin-top: 1rem;
+}
+
+.maintenance-empty-state .ui-button {
+  margin-top: 2rem;
+}
+
+.maintenance-process {
+  padding-block: clamp(4rem, 9vw, 8rem);
+  background: var(--maintenance-surface);
+  color: var(--maintenance-foreground);
+}
+
+.maintenance-process-introduction {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.maintenance-process h2,
+.maintenance-closing h2 {
+  max-width: 24ch;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  overflow-wrap: anywhere;
+}
+
+.maintenance-process-introduction p {
+  max-width: 58ch;
+}
+
+.maintenance-process ol {
+  display: grid;
+  margin: 3rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--maintenance-rule);
+  counter-reset: maintenance-process;
+  list-style: none;
+}
+
+.maintenance-process li {
+  display: grid;
+  min-height: 6rem;
+  grid-template-columns: 2.75rem 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--maintenance-rule);
+  font-weight: 600;
+  line-height: 1.4;
+  counter-increment: maintenance-process;
+}
+
+.maintenance-process li::before {
+  color: var(--maintenance-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  content: counter(maintenance-process, decimal-leading-zero);
+}
+
+.maintenance-closing {
+  display: grid;
+  gap: 2.25rem;
+  padding-block: clamp(4rem, 9vw, 8rem);
+  background: var(--maintenance-surface);
+  color: var(--maintenance-foreground);
+}
+
+.maintenance-closing p {
+  max-width: 58ch;
+  margin-top: 1.25rem;
+}
+
+.maintenance-closing .ui-button {
+  align-self: end;
+  justify-self: start;
+}
+
+@keyframes maintenance-hero-rise {
+  from {
+    clip-path: inset(100% 0 0);
+    opacity: 0.55;
+    transform: translateY(1em);
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maintenance-hero-details {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 48rem) {
+  .maintenance-coverage,
+  .maintenance-services,
+  .maintenance-process,
+  .maintenance-closing {
+    padding-inline: max(2rem, calc((100vw - 86rem) / 2 + 2rem));
+  }
+
+  .maintenance-coverage-heading,
+  .maintenance-services-introduction,
+  .maintenance-process-introduction {
+    grid-template-columns: minmax(0, 5fr) minmax(20rem, 4fr);
+  }
+
+  .maintenance-coverage ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .maintenance-coverage li {
+    min-height: 7rem;
+    padding: 1.25rem;
+    border-right: 1px solid var(--audience-rule);
+  }
+
+  .maintenance-coverage li:first-child {
+    padding-left: 0;
+  }
+
+  .maintenance-coverage li:last-child {
+    border-right: 0;
+  }
+
+  .maintenance-frequency-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .maintenance-frequency-guide div {
+    padding: 2rem;
+  }
+
+  .maintenance-frequency-guide div:first-child {
+    padding-left: 0;
+    border-right: 1px solid var(--audience-rule);
+  }
+
+  .maintenance-service-sequence {
+    margin-inline: min(-2rem, calc((86rem - 100vw) / 2 - 2rem));
+  }
+
+  .maintenance-price-list li {
+    grid-template-columns: minmax(0, 1fr) fit-content(65%);
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+
+  .maintenance-closing {
+    grid-template-columns: minmax(0, 48rem) auto;
+    justify-content: start;
+    align-items: end;
+  }
+}
+
+@media (min-width: 64rem) {
+  .maintenance-hero {
+    grid-template-columns: minmax(31rem, 5fr) minmax(0, 7fr);
+  }
+
+  .maintenance-hero-copy {
+    padding: 5rem clamp(2.5rem, 4vw, 4.5rem) 5rem
+      max(2rem, calc((100vw - 86rem) / 2 + 2rem));
+  }
+
+  .maintenance-hero-copy h1 {
+    font-size: min(clamp(3.5rem, 4.4vw, 5.7rem), 11.5cqi);
+  }
+
+  .maintenance-hero-media {
+    min-height: calc(100svh - 4.5rem);
+  }
+
+  .maintenance-service-scene {
+    min-height: 45rem;
+    grid-template-columns: minmax(0, 7fr) minmax(32rem, 6fr);
+  }
+
+  .maintenance-service-media {
+    min-height: 45rem;
+  }
+
+  .maintenance-service-copy {
+    padding: clamp(4rem, 6vw, 6rem)
+      max(2rem, calc((100vw - 86rem) / 2 + 2rem))
+      clamp(4rem, 6vw, 6rem) clamp(2.5rem, 4vw, 4.5rem);
+  }
+
+  .maintenance-service-scene--reversed {
+    grid-template-columns: minmax(32rem, 6fr) minmax(0, 7fr);
+  }
+
+  .maintenance-service-scene--reversed .maintenance-service-media {
+    order: 2;
+  }
+
+  .maintenance-service-scene--reversed .maintenance-service-copy {
+    order: 1;
+    padding-right: clamp(2.5rem, 4vw, 4.5rem);
+    padding-left: max(2rem, calc((100vw - 86rem) / 2 + 2rem));
+  }
+
+  .maintenance-process ol {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .maintenance-process li {
+    min-height: 10rem;
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    padding: 1.4rem;
+    border-right: 1px solid var(--maintenance-rule);
+  }
+
+  .maintenance-process li:first-child {
+    padding-left: 0;
+  }
+
+  .maintenance-process li:last-child {
+    border-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maintenance-hero-copy h1 {
+    animation: maintenance-hero-rise 620ms cubic-bezier(0.16, 1, 0.3, 1)
+      backwards;
+  }
+
+  .maintenance-hero-copy > p,
+  .maintenance-hero-copy > .ui-button {
+    animation: maintenance-hero-details 480ms 110ms
+      cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@media (forced-colors: active) {
+  .maintenance-assessment-note,
+  .maintenance-price-list,
+  .maintenance-price-list li,
+  .maintenance-process ol,
+  .maintenance-process li {
+    border-color: CanvasText;
+  }
+}
+
+.maintenance-paid-work { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--maintenance-rule); }
+.maintenance-paid-work h4 { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.25; }
+.maintenance-paid-work .maintenance-price-list { margin-top: 1rem; }

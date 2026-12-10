@@ -20,15 +20,32 @@ const authOrigins = getAuthOriginConfig({
 });
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/contact/inquiries": [
+      "./lib/inquiries/pdf-inspection-worker.mjs",
+      "./node_modules/@hyzyla/pdfium/package.json",
+      "./node_modules/@hyzyla/pdfium/dist/index.esm.base64.js",
+      "./node_modules/@hyzyla/pdfium/dist/pdfium.wasm.base64-*.js",
+    ],
+  },
   allowedDevOrigins: authOrigins.allowedDevHostnames.length
     ? authOrigins.allowedDevHostnames
     : undefined,
-  images: storagePattern
-    ? {
-        remotePatterns: [storagePattern],
-        dangerouslyAllowLocalIP: allowLocalStorageImage,
-      }
-    : undefined,
+  images: {
+    qualities: [75, 90],
+    // Project photos must go straight to their status-checked route.
+    localPatterns: [
+      { pathname: "/images/**" },
+      { pathname: "/_next/static/media/**" },
+      ...["file", "globe", "next", "vercel", "window"].map((name) => ({ pathname: `/${name}.svg` })),
+    ],
+    ...(storagePattern
+      ? {
+          remotePatterns: [storagePattern],
+          dangerouslyAllowLocalIP: allowLocalStorageImage,
+        }
+      : {}),
+  },
 };
 
 export default nextConfig;

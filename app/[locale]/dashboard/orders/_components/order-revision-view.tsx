@@ -45,7 +45,7 @@ export function OrderRevisionView({
       </div>
       <section className="dashboard-order-revision-products">
         <h3>{labels.detail.products}</h3>
-        <div className="dashboard-order-items-table"><table>
+        <div className="dashboard-order-items-table" tabIndex={0} role="region" aria-label={labels.detail.products}><table>
           <thead><tr>
             <th scope="col">{labels.detail.products}</th>
             <th scope="col">{labels.detail.quantity}</th>

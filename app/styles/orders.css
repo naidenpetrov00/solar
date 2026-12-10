@@ -381,3 +381,8 @@
 :root[data-theme="dark"] .dashboard-order-status[data-status="approved"],
 :root[data-theme="dark"] .dashboard-order-status[data-status="paid"],
 :root[data-theme="dark"] .dashboard-order-status[data-status="sent"] { color: #8fe0a8; }
+
+.dashboard-order-detail-main :is(section, form, fieldset, dl, .dashboard-order-items-table) { min-width: 0; }
+.dashboard-order-detail-main :is(dd, dt, h1, h2, h3, p, legend) { overflow-wrap: anywhere; }
+.dashboard-order-items-table { max-width: 100%; }
+.dashboard-order-items-table:focus-visible { outline: 3px solid #fcd34d; outline-offset: 2px; }
