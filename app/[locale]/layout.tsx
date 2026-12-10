@@ -27,6 +27,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Every localized page depends on request cookies and the current session.
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return generateI18nStaticParams<"locale">();
 }

@@ -10,6 +10,72 @@ Public solar-installation website built with Next.js, including a database-drive
 
 The Compose file provisions PostgreSQL, Mailpit, and development-only LocalStack S3 object storage. They are not production infrastructure, and Docker does not need to be running for schema generation or static validation.
 
+## Production application image
+
+Build the image from the repository root with the public HTTPS origin of Solar and the public catalog base URL. Replace both example URLs with the target values:
+
+```powershell
+docker build --build-arg PUBLIC_SITE_URL=https://solar.example.com --build-arg CATALOG_STORAGE_PUBLIC_BASE_URL=https://catalog.example.com/ -t solar:local .
+```
+
+The build needs access to the npm registry and Google Fonts. It uses disposable settings for server imports, so PostgreSQL and S3 credentials are supplied only when running the application. The image embeds public URL settings for metadata and image optimization. Rebuild if either URL changes, and use matching `PUBLIC_SITE_URL`, `BETTER_AUTH_URL`, and `CATALOG_STORAGE_PUBLIC_BASE_URL` values at runtime. Environment files are excluded from the build context.
+
+The image starts only the Next.js server on container port `3000`. Apply the reviewed migrations separately before starting it on a fresh PostgreSQL instance. The development `compose.yaml` still serves local development.
+
+## Production Compose configuration
+
+Copy `.env.production.example` to `.env.production` and provide the deployment settings. Set `SOLAR_IMAGE` to the release image built for the target URLs. The CPU and memory values in the template are starting points to review against the shared host's measured capacity. Validate the complete configuration without printing expanded settings:
+
+```powershell
+docker compose --env-file .env.production -f compose.production.yaml --profile tunnel --profile tools config --quiet
+```
+
+The `solar` project has its own PostgreSQL volume and two Docker networks. Only the application joins both networks. PostgreSQL stays on the internal network, and Cloudflare Tunnel reaches the application on the other network. The stack publishes no host ports and uses no external Docker networks.
+
+On a fresh database, follow the role and migration steps below before starting `web`. The PostgreSQL health check checks server availability. The web health check checks the Next.js HTTP listener at `/robots.txt`. Neither check establishes migration or feature readiness.
+
+Enable the optional `tunnel` profile after the private application checks. Configure a dedicated remotely managed Cloudflare Tunnel for the Solar hostname, using `http://web:3000` as its service URL, and set `SOLAR_TUNNEL_TOKEN` in `.env.production`. The Compose file uses Cloudflare's `CF-Connecting-IP` header for the contact form rate limiter. Keep the application port private and verify the contact submission path through the tunnel before enabling the form.
+
+### Production database roles and migrations
+
+Build the migration image from the same commit as the application image and set `SOLAR_MIGRATION_IMAGE` to its tag or digest. The image contains the existing Drizzle CLI and committed migration files.
+
+```powershell
+docker build --target migration -t solar-migrate:local .
+```
+
+For a fresh production database, run the following on the Linux host from the Solar checkout. The role script runs once and gives `solar_app` data access to objects created by `solar_migrator` in `public`. Drizzle's migration history remains in its own schema.
+
+```bash
+docker compose --env-file .env.production -f compose.production.yaml up -d --wait database
+docker compose --env-file .env.production -f compose.production.yaml exec -T database \
+  sh -c 'exec psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < deploy/postgres/roles.sql
+```
+
+Open `psql` in the same container to set the two login passwords interactively:
+
+```bash
+docker compose --env-file .env.production -f compose.production.yaml exec database \
+  sh -c 'exec psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+```
+
+```text
+\password solar_app
+\password solar_migrator
+\q
+```
+
+Set `DATABASE_URL` for `solar_app` and `SOLAR_MIGRATION_DATABASE_URL` for `solar_migrator` in `.env.production`. URL-encode special characters in the password portion of either URL. The bootstrap password stays with PostgreSQL, and the migration URL is passed only to the one-off migration container.
+
+Review the committed migrations and apply them as a separate step. On an existing production database, verify a fresh backup and confirm that the previous application version can run after the schema change before applying it.
+
+```bash
+docker compose --env-file .env.production -f compose.production.yaml --profile tools \
+  run --rm --no-deps migrate
+```
+
+Start the application only after the migration command succeeds. Run the `tools` profile with the explicit migration command above so migration remains a separate release operation.
+
 ## Environment configuration
 
 Copy the committed template to an ignored local file:
@@ -363,17 +429,13 @@ When Next.js runs directly on the host, keep `SMTP_HOST=127.0.0.1`. If the appli
 
 Mailpit is a development capture service, not a production delivery provider. Production still requires a selected SMTP account, a verified sender domain, delivery monitoring, and both SMTP credentials when the provider requires authentication.
 
+The SMTP transport allows 5 seconds for DNS, 10 seconds for connection setup, 5 seconds for the greeting, and 15 seconds of socket inactivity. These limits apply to individual stages of an SMTP attempt; they are not a total deadline for an email or a dispatch batch. Temporary SMTP failures follow the dispatchers' existing retry schedules.
+
 ## Order notification dispatcher
 
 Order emails use a PostgreSQL transactional outbox. Creating or changing an order stores notification intents in the same database transaction; SMTP delivery happens only after commit and never changes the order result. Delivery is at-least-once: a process failure after SMTP acceptance but before the `sent` update may produce a duplicate message.
 
-Configure `ORDER_NOTIFICATION_DISPATCH_SECRET` independently from authentication and confirmation secrets. A production scheduler must call the private endpoint once per minute over HTTPS:
-
-```sh
-curl --fail --silent --show-error --request POST \
-  --header "Authorization: Bearer $ORDER_NOTIFICATION_DISPATCH_SECRET" \
-  "https://your-production-origin.example/api/internal/order-notifications/dispatch"
-```
+Configure `ORDER_NOTIFICATION_DISPATCH_SECRET` independently from authentication and confirmation secrets. Schedule a bearer-authenticated `POST /api/internal/order-notifications/dispatch` once per minute. The Hetzner Compose stack uses the [Solar dispatch timers](#solar-dispatch-timers). An external scheduler must use HTTPS and keep the bearer secret in its secret store.
 
 The endpoint returns `204` after a safely handled batch, including when there is no work, `401` for invalid credentials, and a bodyless `500` for a batch-level infrastructure failure. Cron monitoring should alert on non-2xx responses. Keep the secret in the scheduler's secret store rather than the crontab command itself.
 
@@ -383,15 +445,45 @@ The endpoint returns `204` after a safely handled batch, including when there is
 
 Configure `INQUIRY_NOTIFICATION_RECIPIENT_1` and `INQUIRY_NOTIFICATION_RECIPIENT_2` with two distinct addresses for operators with panel access. The dispatcher uses the existing SMTP and `PUBLIC_SITE_URL` configuration. When recipient configuration is missing or invalid, notification jobs stay pending. SMTP delivery is at-least-once because a process may stop after SMTP acceptance and before recording delivery. Each successfully recorded inquiry creates one job per recipient slot.
 
-Set a separate high-entropy `INQUIRY_DISPATCH_SECRET` of at least 32 bytes. Configure the production scheduler to call this endpoint once per minute over HTTPS to process due mail and expired upload reservations:
-
-```sh
-curl --fail --silent --show-error --request POST \
-  --header "Authorization: Bearer $INQUIRY_DISPATCH_SECRET" \
-  "https://your-production-origin.example/api/internal/inquiries/dispatch"
-```
+Set a separate high-entropy `INQUIRY_DISPATCH_SECRET` of at least 32 bytes. Schedule a bearer-authenticated `POST /api/internal/inquiries/dispatch` once per minute to process due mail and expired upload reservations. The Hetzner Compose stack uses the [Solar dispatch timers](#solar-dispatch-timers). An external scheduler must use HTTPS and keep the bearer secret in its secret store.
 
 Monitor non-2xx responses and the `inquiry_notification_recipients_unconfigured`, `inquiry_notification_failed`, and `inquiry_upload_cleanup_retry` log events. Expired reservations stay eligible for cleanup until object deletion succeeds.
+
+### Solar dispatch timers
+
+For deployment in `/opt/solar` on the Hetzner Linux host, install the two systemd templates from that checkout:
+
+```bash
+cd /opt/solar
+sudo install -m 0644 deploy/systemd/solar-dispatch@.service deploy/systemd/solar-dispatch@.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+```
+
+The `orders` and `inquiries` instances can be enabled separately. Each calls the application on loopback from inside the Solar `web` container, using that container's existing secrets. The request uses neither the public domain nor the Cloudflare Tunnel. Each timer triggers once a minute, and an instance that is still running is left to finish. A missed run can trigger a catch-up run when the timer is activated again. The database holds any work still due.
+
+After applying migrations, configuring SMTP and the matching dispatch secrets, and checking the application is healthy, start each ready service manually and check its result before enabling its timer. Set both recipient addresses before enabling the inquiry timer. These commands process due work and can send mail:
+
+```bash
+sudo systemctl start solar-dispatch@orders.service
+sudo journalctl -u solar-dispatch@orders.service -n 10 --no-pager
+sudo systemctl enable --now solar-dispatch@orders.timer
+
+sudo systemctl start solar-dispatch@inquiries.service
+sudo journalctl -u solar-dispatch@inquiries.service -n 10 --no-pager
+sudo systemctl enable --now solar-dispatch@inquiries.timer
+```
+
+Check both schedules with `systemctl list-timers 'solar-dispatch@*.timer' --all`. An HTTP `204` confirms that the dispatcher handled the request. Check application logs and outbox state for individual delivery outcomes. Connect a production alert to repeated service failures or a missed schedule. When removing or moving Solar, disable its timers and allow active runs to finish before stopping the stack.
+
+### Email outbox monitoring
+
+Each authenticated dispatch also checks its email queue and writes an `email_outbox_unhealthy` warning when there are issues. The warning identifies `orders` or `inquiries` and reports counts only:
+
+- `overduePending`: pending attempts at least five minutes past their scheduled time. An attempt waiting for its next retry is counted only after that time and the grace period have elapsed.
+- `expiredClaims`: processing attempts whose claim has expired. The dispatcher can pick these up again.
+- `failed`: jobs in the terminal failed state. The scheduled dispatcher will not retry them automatically.
+
+Read these events in the `web` logs, separately from the timer's systemd status. Alert on terminal failures, sustained overdue or expired work, and repeated `email_outbox_health_check_failed` events. Group repeats by queue so an unresolved issue does not create a new alert each minute. A failed health query is logged separately and does not change the dispatch response.
 
 ## Browser push dispatcher
 

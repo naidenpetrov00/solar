@@ -12,6 +12,10 @@ export function createSmtpEmailTransport(): EmailTransport {
     port: configuration.port,
     secure: configuration.secure,
     auth: configuration.credentials,
+    dnsTimeout: 5_000,
+    connectionTimeout: 10_000,
+    greetingTimeout: 5_000,
+    socketTimeout: 15_000,
     logger: false,
     debug: false,
   });

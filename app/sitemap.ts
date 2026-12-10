@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 
 import { catalogLocales } from "@/lib/catalog/model";
 import { listPublicSitemapEntries } from "@/lib/catalog/public-routes";
@@ -10,6 +11,7 @@ function localizedPath(locale: string, path = "") {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
   const origin = getPublicSiteUrl();
   const dynamicEntries = await listPublicSitemapEntries();
   const staticPaths = [

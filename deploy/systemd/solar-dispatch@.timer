@@ -1,0 +1,11 @@
+[Unit]
+Description=Schedule the Solar %i dispatcher
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=1s
+Persistent=true
+Unit=solar-dispatch@%i.service
+
+[Install]
+WantedBy=timers.target

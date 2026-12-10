@@ -1,3 +1,4 @@
+import { reportEmailOutboxHealth } from "@/lib/email/outbox-health";
 import { authenticateOrderNotificationDispatcher } from "@/lib/order-notifications/dispatcher-auth";
 import { dispatchOrderNotifications } from "@/lib/order-notifications/dispatcher";
 
@@ -16,7 +17,10 @@ export async function POST(request: Request) {
     return new Response(null, { status: 401, headers: responseHeaders });
   }
   try {
-    await dispatchOrderNotifications();
+    await Promise.all([
+      reportEmailOutboxHealth("orders"),
+      dispatchOrderNotifications(),
+    ]);
     return new Response(null, { status: 204, headers: responseHeaders });
   } catch {
     console.error({ event: "order_notification_dispatch_batch_failed" });

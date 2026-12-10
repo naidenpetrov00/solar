@@ -20,6 +20,7 @@ const authOrigins = getAuthOriginConfig({
 });
 
 const nextConfig: NextConfig = {
+  output: process.env.SOLAR_STANDALONE_BUILD === "1" ? "standalone" : undefined,
   outputFileTracingIncludes: {
     "/api/contact/inquiries": [
       "./lib/inquiries/pdf-inspection-worker.mjs",

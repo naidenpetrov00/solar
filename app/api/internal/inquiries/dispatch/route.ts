@@ -1,5 +1,6 @@
 import { cleanExpiredContactLimits } from "@/lib/contact/rate-limit";
 import { getContactFormConfig } from "@/lib/contact/config";
+import { reportEmailOutboxHealth } from "@/lib/email/outbox-health";
 import { dispatchInquiryNotifications } from "@/lib/inquiries/notifications";
 import { cleanupExpiredInquiryUploads } from "@/lib/inquiries/upload-cleanup";
 import { authenticateInquiryWork } from "@/lib/inquiries/work";
@@ -12,7 +13,9 @@ export async function POST(request: Request) {
   try {
     if (!authenticateInquiryWork(request)) return new Response(null, { status: 401, headers });
     const results = await Promise.allSettled([
-      dispatchInquiryNotifications(), cleanupExpiredInquiryUploads(),
+      reportEmailOutboxHealth("inquiries"),
+      dispatchInquiryNotifications(),
+      cleanupExpiredInquiryUploads(),
       getContactFormConfig() ? cleanExpiredContactLimits() : undefined,
     ]);
     if (results.some((result) => result.status === "rejected")) throw new Error("Inquiry background work failed");

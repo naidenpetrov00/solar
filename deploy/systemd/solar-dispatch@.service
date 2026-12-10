@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the Solar %i dispatcher
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/solar
+StandardInput=file:/opt/solar/deploy/dispatch-notifications.mjs
+StandardOutput=journal
+StandardError=journal
+ExecStart=/usr/bin/docker compose --project-name solar --env-file .env.production -f compose.production.yaml exec -T web node --input-type=module - %i
+TimeoutStartSec=90s

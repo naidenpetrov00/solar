@@ -1,0 +1,131 @@
+name: solar
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  web:
+    image: ${SOLAR_IMAGE:?Set SOLAR_IMAGE to the release image}
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    cpus: ${SOLAR_WEB_CPUS:?Set the Solar web CPU limit}
+    mem_limit: ${SOLAR_WEB_MEMORY:?Set the Solar web memory limit}
+    logging: *default-logging
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - tunnel
+      - database
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set the application database URL}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:?Set the public Solar origin}
+      BETTER_AUTH_URL: ${PUBLIC_SITE_URL:?Set the public Solar origin}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set the authentication secret}
+      BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-}
+      ORDER_CONFIRMATION_SIGNING_KEY: ${ORDER_CONFIRMATION_SIGNING_KEY:?Set the confirmation signing key}
+      ORDER_NOTIFICATION_DISPATCH_SECRET: ${ORDER_NOTIFICATION_DISPATCH_SECRET:?Set the order dispatcher secret}
+      INQUIRY_DISPATCH_SECRET: ${INQUIRY_DISPATCH_SECRET:-}
+      INQUIRY_NOTIFICATION_RECIPIENT_1: ${INQUIRY_NOTIFICATION_RECIPIENT_1:-}
+      INQUIRY_NOTIFICATION_RECIPIENT_2: ${INQUIRY_NOTIFICATION_RECIPIENT_2:-}
+      CONTACT_FORM_ENABLED: "${CONTACT_FORM_ENABLED:-false}"
+      CONTACT_CLIENT_IP_HEADER: cf-connecting-ip
+      CONTACT_TURNSTILE_SITE_KEY: ${CONTACT_TURNSTILE_SITE_KEY:-}
+      CONTACT_TURNSTILE_SECRET_KEY: ${CONTACT_TURNSTILE_SECRET_KEY:-}
+      CONTACT_RATE_LIMIT_SECRET: ${CONTACT_RATE_LIMIT_SECRET:-}
+      CONTACT_ALLOWED_ORIGINS: ${CONTACT_ALLOWED_ORIGINS:-}
+      CATALOG_STORAGE_PUBLIC_BASE_URL: ${CATALOG_STORAGE_PUBLIC_BASE_URL:?Set the public catalog base URL}
+      CATALOG_STORAGE_S3_ENDPOINT: ${CATALOG_STORAGE_S3_ENDPOINT:?Set the S3 endpoint}
+      CATALOG_STORAGE_S3_REGION: ${CATALOG_STORAGE_S3_REGION:?Set the S3 region}
+      CATALOG_STORAGE_S3_BUCKET: ${CATALOG_STORAGE_S3_BUCKET:?Set the Solar bucket}
+      CATALOG_STORAGE_S3_ACCESS_KEY_ID: ${CATALOG_STORAGE_S3_ACCESS_KEY_ID:?Set the Solar S3 access key}
+      CATALOG_STORAGE_S3_SECRET_ACCESS_KEY: ${CATALOG_STORAGE_S3_SECRET_ACCESS_KEY:?Set the Solar S3 secret key}
+      SMTP_HOST: ${SMTP_HOST:?Set the SMTP host}
+      SMTP_PORT: ${SMTP_PORT:?Set the SMTP port}
+      SMTP_SECURE: "${SMTP_SECURE:?Set SMTP_SECURE to true or false}"
+      SMTP_FROM: ${SMTP_FROM:?Set the SMTP sender}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      FACEBOOK_CLIENT_ID: ${FACEBOOK_CLIENT_ID:-}
+      FACEBOOK_CLIENT_SECRET: ${FACEBOOK_CLIENT_SECRET:-}
+      WEB_PUSH_VAPID_SUBJECT: ${WEB_PUSH_VAPID_SUBJECT:-}
+      WEB_PUSH_VAPID_PUBLIC_KEY: ${WEB_PUSH_VAPID_PUBLIC_KEY:-}
+      WEB_PUSH_VAPID_PRIVATE_KEY: ${WEB_PUSH_VAPID_PRIVATE_KEY:-}
+      WEB_PUSH_DISPATCH_SECRET: ${WEB_PUSH_DISPATCH_SECRET:-}
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/robots.txt', { signal: AbortSignal.timeout(3000) }).then(r => { if (!r.ok) process.exitCode = 1; }).catch(() => { process.exitCode = 1; })"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  database:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    stop_grace_period: 30s
+    cpus: ${SOLAR_DB_CPUS:?Set the PostgreSQL CPU limit}
+    mem_limit: ${SOLAR_DB_MEMORY:?Set the PostgreSQL memory limit}
+    logging: *default-logging
+    networks:
+      - database
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set the Solar database name}
+      POSTGRES_USER: ${POSTGRES_USER:?Set the PostgreSQL bootstrap user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set the PostgreSQL bootstrap password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  migrate:
+    image: ${SOLAR_MIGRATION_IMAGE:-solar-migrate:local}
+    profiles: [tools]
+    init: true
+    cpus: ${SOLAR_MIGRATION_CPUS:-0.5}
+    mem_limit: ${SOLAR_MIGRATION_MEMORY:-512m}
+    logging: *default-logging
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - database
+    environment:
+      DATABASE_URL: ${SOLAR_MIGRATION_DATABASE_URL:-}
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    profiles: [tunnel]
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${SOLAR_TUNNEL_TOKEN:-}
+    restart: unless-stopped
+    cpus: ${SOLAR_TUNNEL_CPUS:?Set the tunnel CPU limit}
+    mem_limit: ${SOLAR_TUNNEL_MEMORY:?Set the tunnel memory limit}
+    logging: *default-logging
+    depends_on:
+      web:
+        condition: service_healthy
+    networks:
+      - tunnel
+
+networks:
+  tunnel: {}
+  database:
+    internal: true
+
+volumes:
+  postgres_data:
