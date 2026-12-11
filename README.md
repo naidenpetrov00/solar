@@ -415,6 +415,25 @@ docker compose exec database sh -c 'pg_restore --exit-on-error --username="$POST
 
 Store backups outside the Docker volume and test restoration periodically. A production deployment needs automated, encrypted, off-server backups with a defined retention policy.
 
+### Paired PostgreSQL and S3 backup
+
+Run the backup CLI from the repository root with Node.js 22.12 or newer and Docker Compose. Create an ignored settings file from `.env.backup.example`. Use an S3 credential with read access to Solar's permanent objects for capture. Restore requires a separate target bucket and a credential with list, read, and write permissions there.
+
+Pause the dispatch timers and stop the source `web` service before capture. Keep database and permanent S3 writes paused until the command exits. PostgreSQL stays running. The CLI captures the database and each permanent object referenced by the catalog, ready project photos (including thumbnails), or submitted inquiries. A missing referenced object fails the capture. The backup directory must be new and its parent must exist. A complete capture contains `solar.dump`, `objects/`, and `manifest.json`; the manifest stores the original keys, application metadata, sizes, and SHA-256 checksums. Treat that directory as sensitive staging and keep it outside the checkout.
+
+```bash
+node --env-file=.env.backup deploy/backup/solar-backup.mjs create /private/staging/solar-backup-2026-12-11
+node deploy/backup/solar-backup.mjs verify /private/staging/solar-backup-2026-12-11
+```
+
+For a restore, create an empty PostgreSQL database and provision the roles with their original names. Point a separate settings file at this database and an empty S3 bucket, with application traffic and dispatchers stopped. Apply the storage policy and lifecycle settings separately. The CLI checks local hashes, uploads and rereads the files, then restores PostgreSQL in one transaction. If a failed attempt left matching files in the destination bucket, rerun with the same backup to reuse them. A populated database or conflicting bucket content stops the restore. Ownership and grants on restored objects come from the dump. Provision the database-level grants in the destination as part of the role setup.
+
+```bash
+node --env-file=.env.backup.restore deploy/backup/solar-backup.mjs restore /private/staging/solar-backup-2026-12-11
+```
+
+The CLI prepares and verifies a local backup. Schedule capture, encrypted off-server transfer, retention, recovery secrets, and alerts separately. Verify a restore before relying on a new backup destination.
+
 ## Local email with Mailpit
 
 Mailpit captures development email in a persistent named volume. Start only the local mail service when it is needed:
