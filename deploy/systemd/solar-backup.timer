@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule the nightly Solar backup
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 Europe/Sofia
+AccuracySec=1min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

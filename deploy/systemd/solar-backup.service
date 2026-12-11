@@ -1,0 +1,16 @@
+[Unit]
+Description=Capture and archive the Solar PostgreSQL and S3 backup
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/solar
+EnvironmentFile=/etc/solar/backup/borg.env
+StateDirectory=solar-backup
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/bin/bash /opt/solar/deploy/backup/nightly.sh
+TimeoutStartSec=2h
+TimeoutStopSec=3min
+KillMode=mixed

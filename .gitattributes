@@ -1,0 +1,2 @@
+deploy/backup/*.sh text eol=lf
+deploy/systemd/solar-backup.* text eol=lf

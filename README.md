@@ -432,7 +432,34 @@ For a restore, create an empty PostgreSQL database and provision the roles with 
 node --env-file=.env.backup.restore deploy/backup/solar-backup.mjs restore /private/staging/solar-backup-2026-12-11
 ```
 
-The CLI prepares and verifies a local backup. Schedule capture, encrypted off-server transfer, retention, recovery secrets, and alerts separately. Verify a restore before relying on a new backup destination.
+### Encrypted transfer and nightly schedule
+
+`deploy/backup/borg.sh` uses Borg 1.x. `check` confirms the configured repository is reachable and encrypted. `send /path/to/backup` verifies the paired backup before creating a `solar-*` archive. It archives the dump, manifest, and listed objects. Borg reads the passphrase from a private file; keep that file and the recovery key separate from the archive and repository checkout.
+
+For a local rehearsal on Linux, initialize a separate Borg repository with `borg init --encryption=repokey-blake2`. Set `BORG_REPO` to its absolute path and `SOLAR_BORG_PASSPHRASE_FILE` to the private passphrase file. Run `bash deploy/backup/borg.sh send /path/to/backup`, then extract its archive into an empty directory and run the Solar `verify` command there.
+
+For the future production host, put the capture settings from `.env.backup.example` into `/etc/solar/backup/source.env`. Keep `/etc/solar/backup/borg.env`, the passphrase file, and the SSH key readable only by the backup service administrator. A dedicated Hetzner Storage Box destination uses its Borg 1.4 remote command. Use the actual Solar-only repository URL and a `known_hosts` file with the verified SSH host key:
+
+```ini
+BORG_REPO=ssh://solar-user@solar-user.your-storagebox.de:23/./solar-backups
+BORG_REMOTE_PATH=borg-1.4
+BORG_RSH="ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/solar/backup/known_hosts -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -i /etc/solar/backup/ssh-key"
+SOLAR_BORG_PASSPHRASE_FILE=/etc/solar/backup/borg-passphrase
+```
+
+The systemd units under `deploy/systemd/` schedule one run daily at 04:00 `Europe/Sofia`. A missed run waits for the next scheduled night so the timer cannot interrupt daytime traffic to catch up. The service uses a private staging directory and a lock to avoid overlapping runs. It checks Borg before pausing Solar's dispatch timers, waits for current dispatches to finish, and stops `web` for capture. It resumes the services it stopped before sending the archive. Failed captures or transfers retain staging for investigation, and a successful transfer removes that run's staging. Keep other writers to the Solar database and permanent S3 objects paused during capture.
+
+Install and enable the units only on the Solar Linux host after a successful manual archive and extraction:
+
+```bash
+cd /opt/solar
+sudo install -m 0644 deploy/systemd/solar-backup.service deploy/systemd/solar-backup.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now solar-backup.timer
+systemctl list-timers solar-backup.timer --all
+```
+
+Verify scheduled runs in `journalctl -u solar-backup.service`. Set retention and missed-run alerts separately before relying on unattended backups.
 
 ## Local email with Mailpit
 

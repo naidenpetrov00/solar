@@ -1,5 +1,5 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { lstat, mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
+import { basename, join, resolve } from "node:path";
 
 import { fingerprintFile, isPermanentKey, objectFile, s3BackupTarget } from "./objects.mjs";
 import { postgresBackupTarget } from "./postgres.mjs";
@@ -12,6 +12,7 @@ function validFingerprint(value) {
 }
 
 async function checkFile(path, saved) {
+  if (!(await lstat(path)).isFile()) throw new Error(`Expected a regular backup file: ${path}`);
   const actual = await fingerprintFile(path);
   if (actual.bytes !== saved.bytes || actual.sha256 !== saved.sha256) {
     throw new Error(`Backup file failed the checksum check: ${path}`);
@@ -19,7 +20,12 @@ async function checkFile(path, saved) {
 }
 
 async function verify(folder) {
-  const manifest = JSON.parse(await readFile(join(folder, manifestName), "utf8"));
+  const manifestPath = join(folder, manifestName);
+  const objectsPath = join(folder, "objects");
+  if (!(await lstat(manifestPath)).isFile() || !(await lstat(objectsPath)).isDirectory()) {
+    throw new Error("Expected a regular backup manifest and objects directory.");
+  }
+  const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   if (manifest.version !== 1 || typeof manifest.sourceBucket !== "string" ||
       !validFingerprint(manifest.database) || !Array.isArray(manifest.objects)) {
     throw new Error("Invalid or incomplete Solar backup manifest.");
@@ -27,13 +33,19 @@ async function verify(folder) {
 
   await checkFile(join(folder, dumpName), manifest.database);
   const keys = new Set();
+  const expectedFiles = new Set();
   for (const object of manifest.objects) {
     if (!object || !isPermanentKey(object.key) || keys.has(object.key) ||
         !validFingerprint(object) || !object.headers || typeof object.headers !== "object" || Array.isArray(object.headers)) {
       throw new Error("Invalid or repeated S3 object in the backup manifest.");
     }
     keys.add(object.key);
-    await checkFile(objectFile(folder, object.key), object);
+    const path = objectFile(folder, object.key);
+    expectedFiles.add(basename(path));
+    await checkFile(path, object);
+  }
+  for (const entry of await readdir(objectsPath)) {
+    if (!expectedFiles.has(entry)) throw new Error("The backup contains an object file outside the manifest.");
   }
   return manifest;
 }
