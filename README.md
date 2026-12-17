@@ -12,11 +12,7 @@ The Compose file provisions PostgreSQL, Mailpit, and development-only LocalStack
 
 ## Production application image
 
-Build the image from the repository root with the public HTTPS origin of Solar and the public catalog base URL. Replace both example URLs with the target values:
-
-```powershell
-docker build --build-arg PUBLIC_SITE_URL=https://solar.example.com --build-arg CATALOG_STORAGE_PUBLIC_BASE_URL=https://catalog.example.com/ -t solar:local .
-```
+Production Compose builds the application and migration images from the Git checkout on the VPS. Set `PUBLIC_SITE_URL` and `CATALOG_STORAGE_PUBLIC_BASE_URL` in the server's `.env.production` before building the application.
 
 The build needs access to the npm registry and Google Fonts. It uses disposable settings for server imports, so PostgreSQL and S3 credentials are supplied only when running the application. The image embeds public URL settings for metadata and image optimization. Rebuild if either URL changes, and use matching `PUBLIC_SITE_URL`, `BETTER_AUTH_URL`, and `CATALOG_STORAGE_PUBLIC_BASE_URL` values at runtime. Environment files are excluded from the build context.
 
@@ -24,7 +20,7 @@ The image starts only the Next.js server on container port `3000`. Apply the rev
 
 ## Production Compose configuration
 
-Copy `.env.production.example` to `.env.production` and provide the deployment settings. Set `SOLAR_IMAGE` to the release image built for the target URLs. The CPU and memory values in the template are starting points to review against the shared host's measured capacity. Validate the complete configuration without printing expanded settings:
+Clone the GitHub repository into `/opt/solar`. Copy `.env.production.example` to `.env.production` and provide the deployment settings. The CPU and memory values in the template are starting points to review against the shared host's measured capacity. Validate the complete configuration without printing expanded settings:
 
 ```powershell
 docker compose --env-file .env.production -f compose.production.yaml --profile tunnel --profile tools config --quiet
@@ -34,15 +30,33 @@ The `solar` project has its own PostgreSQL volume and two Docker networks. Only 
 
 On a fresh database, follow the role and migration steps below before starting `web`. The PostgreSQL health check checks server availability. The web health check checks the Next.js HTTP listener at `/robots.txt`. Neither check establishes migration or feature readiness.
 
+After database setup, build and start the application from the checkout:
+
+```bash
+docker compose --env-file .env.production -f compose.production.yaml up -d --build --wait web
+```
+
+For updates, run `git pull --ff-only` from the checkout. Apply any new migrations using the procedure below, then rerun the application command. Use `--profile tunnel` and omit the `web` service name when starting both the application and the configured tunnel.
+
 Enable the optional `tunnel` profile after the private application checks. Configure a dedicated remotely managed Cloudflare Tunnel for the Solar hostname, using `http://web:3000` as its service URL, and set `SOLAR_TUNNEL_TOKEN` in `.env.production`. The Compose file uses Cloudflare's `CF-Connecting-IP` header for the contact form rate limiter. Keep the application port private and verify the contact submission path through the tunnel before enabling the form.
+
+### PostgreSQL storage on Hetzner
+
+For a fresh deployment, attach and mount a dedicated Solar disk. Replace `<VOLUME_ID>` with the ID of the new Solar Volume from Hetzner Console and verify its mount before provisioning the database storage:
+
+```bash
+solar_mount='/mnt/HC_Volume_<VOLUME_ID>'
+mountpoint -q "$solar_mount" &&
+  sudo mkdir -p -- "$solar_mount/postgres" &&
+  sudo docker volume create --driver local --opt type=none --opt o=bind \
+    --opt "device=$solar_mount/postgres" solar_hetzner_postgres
+```
+
+Set `SOLAR_POSTGRES_DATA_VOLUME=solar_hetzner_postgres` and `SOLAR_POSTGRES_DATA_EXTERNAL=true` in the server's `.env.production` before starting `database`. The Docker volume must already exist, and its bind source must exist for PostgreSQL to start. Create the `postgres` directory only on the mounted disk so a missing disk also means the source directory is absent. If the mount is missing after a reboot, restore the mount before starting the database. Existing database installations require a separate data transfer or restore before changing their storage settings. Local smoke projects default to their own Compose-managed volumes.
 
 ### Production database roles and migrations
 
-Build the migration image from the same commit as the application image and set `SOLAR_MIGRATION_IMAGE` to its tag or digest. The image contains the existing Drizzle CLI and committed migration files.
-
-```powershell
-docker build --target migration -t solar-migrate:local .
-```
+The migration image contains the existing Drizzle CLI and committed migration files. Compose builds it from the same checkout as the application.
 
 For a fresh production database, run the following on the Linux host from the Solar checkout. The role script runs once and gives `solar_app` data access to objects created by `solar_migrator` in `public`. Drizzle's migration history remains in its own schema.
 
@@ -71,7 +85,7 @@ Review the committed migrations and apply them as a separate step. On an existin
 
 ```bash
 docker compose --env-file .env.production -f compose.production.yaml --profile tools \
-  run --rm --no-deps migrate
+  run --build --rm --no-deps migrate
 ```
 
 Start the application only after the migration command succeeds. Run the `tools` profile with the explicit migration command above so migration remains a separate release operation.

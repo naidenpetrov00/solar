@@ -8,7 +8,14 @@ x-logging: &default-logging
 
 services:
   web:
-    image: ${SOLAR_IMAGE:?Set SOLAR_IMAGE to the release image}
+    image: ${SOLAR_IMAGE:-solar:local}
+    pull_policy: never
+    build:
+      context: .
+      target: runtime
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:?Set the public Solar origin}
+        CATALOG_STORAGE_PUBLIC_BASE_URL: ${CATALOG_STORAGE_PUBLIC_BASE_URL:?Set the public catalog base URL}
     init: true
     restart: unless-stopped
     stop_grace_period: 30s
@@ -93,6 +100,10 @@ services:
 
   migrate:
     image: ${SOLAR_MIGRATION_IMAGE:-solar-migrate:local}
+    pull_policy: never
+    build:
+      context: .
+      target: migration
     profiles: [tools]
     init: true
     cpus: ${SOLAR_MIGRATION_CPUS:-0.5}
@@ -129,3 +140,5 @@ networks:
 
 volumes:
   postgres_data:
+    name: ${SOLAR_POSTGRES_DATA_VOLUME:-${COMPOSE_PROJECT_NAME}_postgres_data}
+    external: ${SOLAR_POSTGRES_DATA_EXTERNAL:-false}
