@@ -7,11 +7,14 @@ import { getSmtpEnvironment } from "@/lib/server-env";
 
 export function createSmtpEmailTransport(): EmailTransport {
   const configuration = getSmtpEnvironment();
+  const { credentials } = configuration;
   const transporter = nodemailer.createTransport({
     host: configuration.host,
     port: configuration.port,
     secure: configuration.secure,
-    auth: configuration.credentials,
+    auth: credentials
+      ? { user: credentials.user, pass: credentials.password }
+      : undefined,
     dnsTimeout: 5_000,
     connectionTimeout: 10_000,
     greetingTimeout: 5_000,
